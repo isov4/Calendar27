@@ -1,4 +1,3 @@
-// Self-cleaning Service Worker: removes old caches and unregisters itself
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
   e.waitUntil(
