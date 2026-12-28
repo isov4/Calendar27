@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dziennik 2027" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Dziennik 2027</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js" defer></script>
+</head>
+<body>
+  <!-- Lock / Password Screen -->
+  <div id="lock-screen" class="overlay hidden">
+    <div class="modal-card lock-card">
+      <div class="lock-icon">🔒</div>
+      <h2 id="lock-title">Dziennik 2027</h2>
+      <p id="lock-subtitle" class="muted">Wpisz hasło szyfrowania, aby odblokować wpisy.</p>
+      <form id="lock-form">
+        <input type="password" id="lock-password" placeholder="Hasło szyfrowania" autocomplete="current-password" required />
+        <input type="password" id="lock-password-confirm" class="hidden" placeholder="Powtórz hasło" autocomplete="new-password" />
+        <label class="checkbox-row small">
+          <input type="checkbox" id="lock-remember" checked />
+          <span>Zapamiętaj hasło na tym urządzeniu</span>
+        </label>
+        <div id="lock-error" class="error-text hidden"></div>
+        <button type="submit" class="btn-primary full-width" id="lock-submit">Odblokuj</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="app-title" id="topbar-title">Dziennik 2027</span>
+    </div>
+    <div class="topbar-right">
+      <button id="sync-pill" class="sync-pill offline" title="Status synchronizacji">
+        <span class="dot"></span>
+        <span id="sync-label">Lokalnie</span>
+      </button>
+      <button id="settings-btn" class="icon-btn" title="Ustawienia">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- VIEW 1: DZIEŃ -->
+    <section id="view-day" class="view active">
+      <div class="date-nav">
+        <button id="prev-day" class="nav-arrow" aria-label="Poprzedni dzień">‹</button>
+        <div class="date-center">
+          <button id="date-display-btn" class="date-display-btn">
+            <span id="date-weekday" class="weekday">Piątek</span>
+            <span id="date-full" class="date-full">1 stycznia 2027</span>
+          </button>
+          <input type="date" id="date-picker" min="2027-01-01" max="2027-12-31" class="sr-only-date" />
+        </div>
+        <button id="next-day" class="nav-arrow" aria-label="Następny dzień">›</button>
+        <button id="today-btn" class="btn-ghost small">Dziś</button>
+      </div>
+
+      <!-- Note Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Notatka</h3>
+          <span id="save-indicator" class="muted tiny"></span>
+        </div>
+        <textarea id="day-note" placeholder="Zacznij pisać..." rows="5"></textarea>
+      </div>
+
+      <!-- Photos Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Zdjęcia <span id="photo-count" class="badge">0</span></h3>
+          <label class="btn-secondary small file-btn">
+            + Dodaj
+            <input type="file" id="photo-input" accept="image/*" multiple hidden />
+          </label>
+        </div>
+        <div id="photo-grid" class="photo-grid"></div>
+      </div>
+
+      <!-- Checklist Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Checklista <span id="checklist-progress" class="badge">0/0</span></h3>
+        </div>
+        <div id="day-checklist" class="list-stack"></div>
+      </div>
+
+      <!-- One-off Tasks Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Zadania</h3>
+        </div>
+        <div id="day-tasks" class="list-stack"></div>
+        <form id="add-task-form" class="inline-form">
+          <input type="text" id="new-task-input" placeholder="Nowe zadanie na ten dzień..." maxlength="160" />
+          <button type="submit" class="btn-secondary small">+</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SŁOWNIK -->
+    <section id="view-dict" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h3>Nowy punkt checklisty</h3>
+        </div>
+        <p class="muted small">Nowy punkt pojawi się od bieżącej daty (w 2027) w przód. Edycja nazwy aktualizuje się też wstecz.</p>
+        <form id="add-habit-form" class="inline-form">
+          <input type="text" id="new-habit-input" placeholder="np. Lekcja hiszpańskiego" maxlength="120" required />
+          <button type="submit" class="btn-primary small">Dodaj</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Aktywne nawyki</h3>
+        </div>
+        <div id="active-habits-list" class="list-stack"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Zamknięte nawyki</h3>
+        </div>
+        <div id="closed-habits-list" class="list-stack"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PODSUMOWANIE -->
+    <section id="view-summary" class="view">
+      <!-- Search -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Wyszukiwarka 2027</h3>
+        </div>
+        <input type="search" id="search-input" placeholder="Szukaj w notatkach i zadaniach..." />
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-entries">0</div>
+          <div class="kpi-label">Wpisów</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-photos">0</div>
+          <div class="kpi-label">Zdjęć</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-checklist-avg">0%</div>
+          <div class="kpi-label">Checklista</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value" id="kpi-streak">0</div>
+          <div class="kpi-label">Max seria</div>
+        </div>
+      </div>
+
+      <!-- Calendar 2027 Heatmap -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Kalendarz 2027</h3>
+          <select id="cal-month-select" class="month-select"></select>
+        </div>
+        <div class="cal-weekdays">
+          <span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>So</span><span>Nd</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div class="cal-legend muted tiny">
+          <span><i class="leg-box l0"></i>0%</span>
+          <span><i class="leg-box l1"></i>1-49%</span>
+          <span><i class="leg-box l2"></i>50-99%</span>
+          <span><i class="leg-box l3"></i>100%</span>
+          <span><i class="leg-dot"></i>wpis</span>
+        </div>
+      </div>
+
+      <!-- Habit Stats -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Realizacja celów</h3>
+        </div>
+        <div id="habit-stats-list" class="list-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="tabbar">
+    <button class="tab-btn active" data-view="day">
+      <span class="tab-icon">📝</span>
+      <span class="tab-label">Dzień</span>
+    </button>
+    <button class="tab-btn" data-view="dict">
+      <span class="tab-icon">☑️</span>
+      <span class="tab-label">Słownik</span>
+    </button>
+    <button class="tab-btn" data-view="summary">
+      <span class="tab-icon">📊</span>
+      <span class="tab-label">Podsumowanie</span>
+    </button>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Ustawienia i OneDrive</h3>
+        <button id="close-settings" class="icon-btn">✕</button>
+      </div>
+
+      <div class="settings-section">
+        <h4>Synchronizacja OneDrive</h4>
+        <label class="field-label">Azure Application (Client) ID</label>
+        <input type="text" id="onedrive-client-id" placeholder="np. 12345678-abcd-..." />
+        <div class="btn-row">
+          <button id="onedrive-connect-btn" class="btn-primary small">Połącz / Zaloguj</button>
+          <button id="onedrive-sync-btn" class="btn-secondary small">Synchronizuj teraz</button>
+          <button id="onedrive-logout-btn" class="btn-ghost small hidden">Wyloguj</button>
+        </div>
+        <div id="onedrive-status-text" class="muted tiny">Nie skonfigurowano Client ID (tryb lokalny).</div>
+      </div>
+
+      <div class="settings-section">
+        <h4>Bezpieczeństwo i szyfrowanie</h4>
+        <label class="checkbox-row small">
+          <input type="checkbox" id="settings-remember-pw" checked />
+          <span>Zapamiętaj hasło na tym urządzeniu</span>
+        </label>
+        <div class="btn-row">
+          <button id="lock-now-btn" class="btn-secondary small">Zablokuj teraz</button>
+          <button id="change-pw-btn" class="btn-ghost small">Zmień hasło</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h4>Kopia zapasowa (lokalna)</h4>
+        <div class="btn-row">
+          <button id="export-enc-btn" class="btn-secondary small">Eksportuj (.enc)</button>
+          <label class="btn-ghost small file-btn">
+            Importuj (.enc)
+            <input type="file" id="import-enc-input" accept=".enc,application/octet-stream" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-modal" class="overlay hidden">
+    <div class="lightbox">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption" class="muted small"></span>
+        <div>
+          <button id="lightbox-delete" class="btn-danger small">Usuń</button>
+          <button id="lightbox-close" class="icon-btn">✕</button>
+        </div>
+      </div>
+      <img id="lightbox-img" alt="Podgląd zdjęcia" />
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="crypto.js"></script>
+  <script src="db.js"></script>
+  <script src="onedrive.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
