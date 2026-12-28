@@ -946,7 +946,7 @@
   // Boot
   async function boot() {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
     }
     bindEvents();
     await OneDriveSync.init();
