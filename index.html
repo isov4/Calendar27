@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
-<head>
+<head><script type='text/javascript' nonce='vqrAlT9WQEah1zjOmGBODQ==' src='https://contribution.usercontent.google.com/XJPs07pVW0hFu4wU4b9mj4JmvlVSKjgj2qoC6PkVveLCnQpNkad04CjhBiunTatP0IClRAaS0AuuMWa7uL66UuiWfSzYpmgHpMJ9b4W4Px3DM3Kq_FvPt0nBU3kA4WfQqvp20qUTKSPVGPhG6mQwQkj5RmcW8lrMKYVeZv2qRzvW87o0dEKro8FmjtHR5TntrMPEebrOn7QhiE-V0IgZZpZYaE54XqHbMkN_xqJsxPP_wq60DwgYilkhlgMIdfRw5mn1xXGZv9z4MPZ53YRnpXIODDnw1HrH5F7LncxOpoMOmu_N-ZuCULNOi07oJefuckB428PYBXbT8ggMIC07K108NTddoI2ep0p2rY8nSAxIrZxKHZHvoqZ-X6VhlSPMFyaZVCygEB3KnY-12YnSgf8ooE0wrnBOsgnbaSmybGpnqrK_8wPdaxxmcANIoN4hYdoEU_PD0LxUXVsRNlIHXN6oirLMcRFEAX0_GQx_JIjjOU0GTPWDHMVVZrq4lmL0L0lQEiLhqdX7aidK04Mph3P8u_HwDHoMbY1PY8Iyi3HnQkP1jotnMCF2Ptu4SJAfkNI8lggzsCphHNpxnhW0KAYVbkeyPCIWLfRbnRM_VIkN_zD14nPmSRLguP9u-C4tQR8CHSFyDH8vD76IaOECduejdF0Faa2D_1nieYJDrleYFOSzTAA9IcDPcoEs-VBgHuPRz2v4qnGtRyBGPQ'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1465,6 +1465,26 @@
   let objectUrls = [];
   let activeLightboxPhotoId = null;
   let editingHabitId = null;
+  let editRevision = 0;
+  let lastInputAt = 0;
+  let pendingRenderAfterBlur = false;
+  let blurRenderTimer = null;
+
+  function isEditingText() {
+    const el = document.activeElement;
+    if (!el) return false;
+    if (el.tagName === 'TEXTAREA') return true;
+    if (el.tagName === 'INPUT') {
+      const t = (el.type || 'text').toLowerCase();
+      return ['text', 'search', 'password', 'email', 'url'].includes(t);
+    }
+    return false;
+  }
+
+  function markEdited() {
+    editRevision++;
+    lastInputAt = Date.now();
+  }
 
   function toISODate(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1558,27 +1578,53 @@
     document.getElementById('sync-label').textContent = label;
   }
 
-  async function persistLocal(indicatorId = 'save-indicator') {
+  async function persistLocal(indicatorId = 'save-indicator', syncDelayMs = null) {
     if (!password || !data) return;
+    const revAtStart = editRevision;
     data.updatedAt = new Date().toISOString();
     const enc = await CryptoBox.encryptJSON(data, password);
-    await LocalStore.setKV('db_enc', enc);
-    const ind = document.getElementById(indicatorId);
-    if (ind) ind.textContent = 'Zapisano lokalnie';
-    scheduleSync();
+    if (editRevision === revAtStart) {
+      await LocalStore.setKV('db_enc', enc);
+      const ind = document.getElementById(indicatorId);
+      if (ind) ind.textContent = 'Zapisano lokalnie';
+    }
+    scheduleSync(syncDelayMs !== null ? syncDelayMs : (isEditingText() ? 4000 : 1800));
   }
 
   function scheduleSave(indicatorId = 'save-indicator') {
     const ind = document.getElementById(indicatorId);
     if (ind) ind.textContent = 'Zapisywanie...';
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => persistLocal(indicatorId), 350);
+    clearTimeout(syncTimer); // Never fire background sync while user is actively typing
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      persistLocal(indicatorId, 4000);
+    }, 600);
   }
 
-  function scheduleSync() {
+  function flushTextSave(indicatorId = 'save-indicator') {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      persistLocal(indicatorId, 1200);
+    } else if (OneDriveSync.isConfigured() && OneDriveSync.isSignedIn() && navigator.onLine) {
+      scheduleSync(1200);
+    }
+    if (pendingRenderAfterBlur) {
+      clearTimeout(blurRenderTimer);
+      blurRenderTimer = setTimeout(() => {
+        if (!isEditingText() && pendingRenderAfterBlur) {
+          pendingRenderAfterBlur = false;
+          renderCurrentView();
+        }
+      }, 150);
+    }
+  }
+
+  function scheduleSync(delayMs = 2000) {
     if (!OneDriveSync.isConfigured() || !OneDriveSync.isSignedIn() || !navigator.onLine) return;
     clearTimeout(syncTimer);
-    syncTimer = setTimeout(() => syncWithOneDrive(false), 1800);
+    syncTimer = setTimeout(() => syncWithOneDrive(false), delayMs);
   }
 
   async function syncWithOneDrive(manual = false) {
@@ -1599,6 +1645,12 @@
       return;
     }
 
+    // Do not interrupt active typing with background sync; wait until user pauses
+    if (!manual && isEditingText() && (Date.now() - lastInputAt < 3500)) {
+      scheduleSync(3000);
+      return;
+    }
+
     isSyncing = true;
     setSyncPill('syncing', 'Sync...');
 
@@ -1607,8 +1659,8 @@
       const baseCommentsMap = (await LocalStore.getKV('base_comments')) || {};
       const remoteEnc = await OneDriveSync.downloadFile('/db.enc');
 
+      let remoteData = null;
       if (remoteEnc) {
-        let remoteData;
         try {
           remoteData = await CryptoBox.decryptJSON(remoteEnc, password);
         } catch {
@@ -1618,16 +1670,30 @@
           isSyncing = false;
           return;
         }
-        data = LocalStore.mergeDatabases(data, remoteData, baseNotesMap, baseCommentsMap);
       }
 
-      const mergedEnc = await CryptoBox.encryptJSON(data, password);
-      await LocalStore.setKV('db_enc', mergedEnc);
+      // Synchronous merge against the latest live in-memory `data`
+      const beforeJson = JSON.stringify({ habits: data.habits, tasks: data.tasks, days: data.days });
+      const mergedData = remoteData
+        ? LocalStore.mergeDatabases(data, remoteData, baseNotesMap, baseCommentsMap)
+        : data;
+      const afterJson = JSON.stringify({ habits: mergedData.habits, tasks: mergedData.tasks, days: mergedData.days });
+      const remoteChanged = beforeJson !== afterJson;
+
+      const revAtMerge = editRevision;
+      const uploadSnapshot = JSON.parse(JSON.stringify(mergedData));
+      data = mergedData;
+
+      const mergedEnc = await CryptoBox.encryptJSON(uploadSnapshot, password);
+      if (editRevision === revAtMerge) {
+        await LocalStore.setKV('db_enc', mergedEnc);
+      }
       await OneDriveSync.uploadFile('/db.enc', mergedEnc);
 
+      // Update 3-way merge baselines strictly from what was actually uploaded
       const newBaseNotes = {};
       const newBaseComments = {};
-      for (const [dt, dayObj] of Object.entries(data.days || {})) {
+      for (const [dt, dayObj] of Object.entries(uploadSnapshot.days || {})) {
         newBaseNotes[dt] = dayObj.note || '';
         if (dayObj.habitComments && Object.keys(dayObj.habitComments).length > 0) {
           newBaseComments[dt] = { ...dayObj.habitComments };
@@ -1645,7 +1711,20 @@
       OneDriveSync.setLastError('');
       setSyncPill('synced', 'OneDrive OK');
       if (manual) toast('Zsynchronizowano z OneDrive');
-      renderCurrentView();
+
+      // Only re-render if remote actually brought new data, and NEVER steal focus while typing
+      if (remoteChanged) {
+        if (isEditingText()) {
+          pendingRenderAfterBlur = true;
+        } else {
+          renderCurrentView();
+        }
+      }
+
+      // If user typed more characters while upload was in flight, sync them next
+      if (editRevision !== revAtMerge) {
+        scheduleSync(isEditingText() ? 3500 : 1200);
+      }
     } catch (err) {
       if (err && err.message === 'AUTH_REQUIRED') {
         setSyncPill('auth-needed', 'Odśwież login');
@@ -1736,7 +1815,8 @@
     listEl.innerHTML = '';
 
     const updateChecklistBadge = () => {
-      const done = regularHabits.filter(h => Boolean(day.checks && day.checks[h.id])).length;
+      const curDay = ensureDay(currentDate);
+      const done = regularHabits.filter(h => Boolean(curDay.checks && curDay.checks[h.id])).length;
       document.getElementById('checklist-progress').textContent = `${done}/${regularHabits.length}`;
     };
 
@@ -1750,8 +1830,10 @@
         row.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} /><span class="item-text"></span>`;
         row.querySelector('.item-text').textContent = h.name;
         row.querySelector('input').addEventListener('change', (e) => {
-          day.checks[h.id] = e.target.checked;
-          day.checksUpdatedAt[h.id] = new Date().toISOString();
+          const curDay = ensureDay(currentDate);
+          curDay.checks[h.id] = e.target.checked;
+          curDay.checksUpdatedAt[h.id] = new Date().toISOString();
+          markEdited();
           row.classList.toggle('done', e.target.checked);
           updateChecklistBadge();
           persistLocal();
@@ -1768,7 +1850,8 @@
     socialEl.innerHTML = '';
 
     const updateSocialBadge = () => {
-      const done = socialHabits.filter(h => Boolean(day.checks && day.checks[h.id])).length;
+      const curDay = ensureDay(currentDate);
+      const done = socialHabits.filter(h => Boolean(curDay.checks && curDay.checks[h.id])).length;
       document.getElementById('social-progress').textContent = `${done}/${socialHabits.length}`;
     };
 
@@ -1793,17 +1876,25 @@
         ta.value = commentVal;
 
         box.querySelector('input').addEventListener('change', (e) => {
-          day.checks[h.id] = e.target.checked;
-          day.checksUpdatedAt[h.id] = new Date().toISOString();
+          const curDay = ensureDay(currentDate);
+          curDay.checks[h.id] = e.target.checked;
+          curDay.checksUpdatedAt[h.id] = new Date().toISOString();
+          markEdited();
           box.classList.toggle('done', e.target.checked);
           updateSocialBadge();
           persistLocal('social-save-indicator');
         });
 
         ta.addEventListener('input', (e) => {
-          day.habitComments[h.id] = e.target.value;
-          day.habitCommentsUpdatedAt[h.id] = new Date().toISOString();
+          const curDay = ensureDay(currentDate);
+          curDay.habitComments[h.id] = e.target.value;
+          curDay.habitCommentsUpdatedAt[h.id] = new Date().toISOString();
+          markEdited();
           scheduleSave('social-save-indicator');
+        });
+
+        ta.addEventListener('blur', () => {
+          flushTextSave('social-save-indicator');
         });
 
         socialEl.appendChild(box);
@@ -1840,14 +1931,20 @@
         `;
         row.querySelector('.item-text').textContent = t.title;
         row.querySelector('input').addEventListener('change', (e) => {
-          t.completedDate = e.target.checked ? currentDate : null;
-          t.updatedAt = new Date().toISOString();
+          const curTask = data.tasks.find(x => x.id === t.id);
+          if (!curTask) return;
+          curTask.completedDate = e.target.checked ? currentDate : null;
+          curTask.updatedAt = new Date().toISOString();
+          markEdited();
           renderDay();
           persistLocal();
         });
         row.querySelector('button').addEventListener('click', () => {
-          t.deleted = true;
-          t.updatedAt = new Date().toISOString();
+          const curTask = data.tasks.find(x => x.id === t.id);
+          if (!curTask) return;
+          curTask.deleted = true;
+          curTask.updatedAt = new Date().toISOString();
+          markEdited();
           renderDay();
           persistLocal();
         });
@@ -1924,6 +2021,7 @@
     h.deleted = true;
     h.updatedAt = new Date().toISOString();
     LocalStore.purgeHabitHistory(data, new Set([h.id]));
+    markEdited();
     renderDictionary();
     persistLocal();
     toast('Usunięto trwale wraz z historią');
@@ -1963,6 +2061,7 @@
         }
       });
       if (changed) {
+        markEdited();
         persistLocal();
         toast('Zapisano kolejność');
       }
@@ -2444,12 +2543,17 @@
       }
     });
 
-    document.getElementById('day-note').addEventListener('input', (e) => {
+    const dayNoteEl = document.getElementById('day-note');
+    dayNoteEl.addEventListener('input', (e) => {
       if (!data) return;
-      const day = ensureDay(currentDate);
-      day.note = e.target.value;
-      day.noteUpdatedAt = new Date().toISOString();
+      const curDay = ensureDay(currentDate);
+      curDay.note = e.target.value;
+      curDay.noteUpdatedAt = new Date().toISOString();
+      markEdited();
       scheduleSave('save-indicator');
+    });
+    dayNoteEl.addEventListener('blur', () => {
+      flushTextSave('save-indicator');
     });
 
     document.getElementById('photo-input').addEventListener('change', async (e) => {
@@ -2507,6 +2611,7 @@
         updatedAt: new Date().toISOString()
       });
       inp.value = '';
+      markEdited();
       renderDay();
       persistLocal();
     });
@@ -2534,6 +2639,7 @@
       });
       inp.value = '';
       soc.checked = false;
+      markEdited();
       renderDictionary();
       persistLocal();
       toast('Dodano od ' + getEffectiveToday());
@@ -2556,6 +2662,7 @@
       h.name = nextName;
       h.isSocial = Boolean(nextSocial);
       h.updatedAt = new Date().toISOString();
+      markEdited();
       closeEditHabit();
       renderDictionary();
       persistLocal();
@@ -2662,6 +2769,13 @@
 
     window.addEventListener('online', () => syncWithOneDrive(false));
     window.addEventListener('offline', () => setSyncPill('offline', 'Offline'));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        persistLocal('save-indicator', 100);
+      }
+    });
   }
 
   async function boot() {
