@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
-<head><script type='text/javascript' nonce='vqrAlT9WQEah1zjOmGBODQ==' src='https://contribution.usercontent.google.com/XJPs07pVW0hFu4wU4b9mj4JmvlVSKjgj2qoC6PkVveLCnQpNkad04CjhBiunTatP0IClRAaS0AuuMWa7uL66UuiWfSzYpmgHpMJ9b4W4Px3DM3Kq_FvPt0nBU3kA4WfQqvp20qUTKSPVGPhG6mQwQkj5RmcW8lrMKYVeZv2qRzvW87o0dEKro8FmjtHR5TntrMPEebrOn7QhiE-V0IgZZpZYaE54XqHbMkN_xqJsxPP_wq60DwgYilkhlgMIdfRw5mn1xXGZv9z4MPZ53YRnpXIODDnw1HrH5F7LncxOpoMOmu_N-ZuCULNOi07oJefuckB428PYBXbT8ggMIC07K108NTddoI2ep0p2rY8nSAxIrZxKHZHvoqZ-X6VhlSPMFyaZVCygEB3KnY-12YnSgf8ooE0wrnBOsgnbaSmybGpnqrK_8wPdaxxmcANIoN4hYdoEU_PD0LxUXVsRNlIHXN6oirLMcRFEAX0_GQx_JIjjOU0GTPWDHMVVZrq4lmL0L0lQEiLhqdX7aidK04Mph3P8u_HwDHoMbY1PY8Iyi3HnQkP1jotnMCF2Ptu4SJAfkNI8lggzsCphHNpxnhW0KAYVbkeyPCIWLfRbnRM_VIkN_zD14nPmSRLguP9u-C4tQR8CHSFyDH8vD76IaOECduejdF0Faa2D_1nieYJDrleYFOSzTAA9IcDPcoEs-VBgHuPRz2v4qnGtRyBGPQ'></script>
+<head><script type='text/javascript' nonce='WhLMRpz1ypZHrInnxaPslA==' src='https://contribution.usercontent.google.com/IA0Kc5h78notZJImvmt2MNzYHYJ_ylhqTOv320ZqpUgW70aGtSTDTBm2RW5rW3nI4EJse9A-Xrtt27rVXTaWmaWoCdskEu1h5CLGEF-vjC9wLTZrxxM4uKc3_Ibt62vLlXXhRc-KNwSYXb7n0b6hz39Jqytu4bal_8ZQKp9vIj77mxxeclGVXRUxfwFsMbI_0BklVRGu7HF93YOgBJfxiPEWLNZOBWt5bUCxMBLEWWMYQIGtzsMi9JMWVTKPdEsvZ0bJ1_JhwkBElqAKZcJRvSve3dAITHDNOTy8cXZ7od-YYo5RqRSe1-XC11zen5KreneGC2cgkxSqvTiAR4oTLrLOCmihDbSt8AfXsmAwb2HDw2DB4L_QivI9WVeC2A6yw_erFMeQZWF9xbjrBCrNoU59ojYyellOyQOzsS-lR2tFnERQxKgTUM_K4L7RhR_MNrCc1Slg6a8kq_SS6o-BejgI2U8XEbZ8IyzOLzvUHfHvkHP4cVCLH1YoeCUJUWNqTCVIXb6vnXm7x18NXxx79SpQAZjQrBldWxB2uE85YJ9Ma_EmXlPpa436jslt288Rsw2A_8JVVDxWG0FRVSMtGCz5mg2wt6NCsdr3Vwu1bAl6m5LwnNEizrsX4yWN9jhtKU2SaUTvGwsoBgOvEtAMnUZNB8_Z3T0TCK0THK1Dp7k-_EakW10u9Bh5QvhqAvAxVUWSUUJ10DARbunG0g'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -584,6 +584,256 @@
       text-align: center;
       box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
+
+    /* 4-tab bar fit on narrow mobile */
+    .tab-btn { padding: 6px 10px; }
+    .tab-icon-wrap { position: relative; display: inline-flex; }
+    .tab-badge {
+      position: absolute;
+      top: -4px;
+      right: -9px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #161108;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* Task form & contact chip on Day view */
+    .task-add-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .task-add-row { display: flex; gap: 8px; }
+    .task-add-row input { flex: 1; min-width: 0; }
+    .task-contact-select { padding: 7px 10px; font-size: 13px; color: var(--muted); }
+    .task-contact-chip {
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(76, 139, 245, 0.14);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .task-contact-chip:hover { background: rgba(76, 139, 245, 0.26); }
+
+    /* People / CRM */
+    .people-toolbar { display: flex; flex-direction: column; gap: 8px; }
+    .people-actions-row { display: flex; gap: 8px; }
+    .people-actions-row button { flex: 1; }
+
+    .tag-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tag-chip {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tag-chip.active {
+      background: rgba(76, 139, 245, 0.2);
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .person-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .person-row:hover { border-color: var(--border); }
+    .due-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 159, 10, 0.25);
+      border-radius: 12px;
+    }
+    .due-row-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(76, 139, 245, 0.18);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-lg {
+      width: 68px;
+      height: 68px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .person-info { flex: 1; min-width: 0; }
+    .person-name { font-weight: 600; font-size: 15px; word-break: break-word; }
+    .person-sub { font-size: 12px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .person-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(76, 139, 245, 0.13);
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+    }
+    .tag-pill:hover { background: rgba(76, 139, 245, 0.24); }
+    .bday-pill {
+      font-size: 11px;
+      color: var(--green);
+      background: rgba(52, 199, 89, 0.14);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Contact Detail View */
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .detail-head-meta { flex: 1; min-width: 0; }
+    .detail-name { margin: 0; font-size: 20px; font-weight: 700; word-break: break-word; }
+    .detail-work { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .detail-bday { font-size: 13px; color: var(--green); margin-top: 4px; }
+
+    .cadence-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .link-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .link-pill:hover { border-color: var(--accent); }
+
+    .info-block { margin-bottom: 10px; }
+    .info-block:last-child { margin-bottom: 0; }
+    .info-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .info-text { white-space: pre-wrap; word-break: break-word; font-size: 14px; }
+
+    /* Timeline (Interactions + Completed Tasks) */
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      background: var(--surface-2);
+      border-radius: 10px;
+    }
+    .timeline-icon { font-size: 15px; line-height: 1.4; flex-shrink: 0; }
+    .timeline-body { flex: 1; min-width: 0; }
+    .timeline-date { font-size: 11px; color: var(--accent); font-weight: 600; margin-bottom: 2px; }
+    .timeline-text { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+
+    /* Forms in Person Modal */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 440px) { .two-col { grid-template-columns: 1fr; } }
+    .bday-row { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 6px; }
+    .photo-edit-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .link-edit-row { display: grid; grid-template-columns: 0.9fr 1.4fr auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+    .detail-form-stack { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .detail-form-row { display: flex; gap: 6px; align-items: center; }
+    .detail-form-row input[type="text"] { flex: 1; min-width: 0; }
+    .detail-form-row input[type="date"] {
+      width: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 13px;
+    }
+    .tag-mgr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: var(--surface-2);
+      border-radius: 10px;
+    }
+
   </style>
 </head>
 <body>
@@ -681,10 +931,124 @@
           <h3>Zadania</h3>
         </div>
         <div id="day-tasks" class="list-stack"></div>
-        <form id="add-task-form" class="inline-form">
-          <input type="text" id="new-task-input" placeholder="Nowe zadanie na ten dzień..." maxlength="160" />
-          <button type="submit" class="btn-secondary small">+</button>
+        <form id="add-task-form" class="task-add-wrap">
+          <div class="task-add-row">
+            <input type="text" id="new-task-input" placeholder="Nowe zadanie na ten dzień..." maxlength="160" />
+            <button type="submit" class="btn-secondary small">+</button>
+          </div>
+          <select id="new-task-contact" class="task-contact-select">
+            <option value="">Powiąż z osobą (opcjonalnie)...</option>
+          </select>
         </form>
+      </div>
+    </section>
+
+
+    <!-- VIEW 4: LUDZIE (CRM) -->
+    <section id="view-people" class="view">
+      <!-- LIST PANEL -->
+      <div id="people-list-panel">
+        <div class="card">
+          <div class="people-toolbar">
+            <input type="search" id="people-search" placeholder="Szukaj osoby, firmy, tagu, zainteresowań..." />
+            <div class="people-actions-row">
+              <button id="add-person-btn" class="btn-primary small" type="button">+ Dodaj osobę</button>
+              <button id="manage-tags-btn" class="btn-secondary small" type="button">🏷️ Tagi</button>
+            </div>
+          </div>
+          <div id="people-tag-filters" class="tag-filter-bar"></div>
+        </div>
+
+        <!-- Due to reach out block -->
+        <div id="people-due-card" class="card social-card hidden">
+          <div class="card-header">
+            <h3>Do odezwania się <span id="people-due-count" class="badge social-badge">0</span></h3>
+          </div>
+          <div id="people-due-list" class="list-stack"></div>
+        </div>
+
+        <!-- Contacts List -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Kontakty <span id="people-total-count" class="badge">0</span></h3>
+          </div>
+          <div id="people-list" class="list-stack"></div>
+        </div>
+      </div>
+
+      <!-- CONTACT DETAIL PANEL -->
+      <div id="people-detail-panel" class="hidden">
+        <div class="detail-topbar">
+          <button id="person-back-btn" class="btn-secondary small" type="button">← Lista</button>
+          <div class="item-actions">
+            <button id="person-edit-btn" class="btn-secondary small" type="button">Edytuj</button>
+            <button id="person-delete-btn" class="btn-danger small" type="button" title="Usuń kontakt">🗑️</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="detail-header">
+            <div id="detail-avatar" class="avatar-circle avatar-lg"></div>
+            <div class="detail-head-meta">
+              <h2 id="detail-name" class="detail-name"></h2>
+              <div id="detail-work" class="detail-work hidden"></div>
+              <div id="detail-bday" class="detail-bday hidden"></div>
+              <div id="detail-tags" class="person-tags"></div>
+            </div>
+          </div>
+          <div id="detail-links" class="link-pill-list hidden"></div>
+          <div class="cadence-bar">
+            <span id="detail-contact-status" class="muted small"></span>
+            <button id="detail-contact-today-btn" class="btn-secondary small" type="button">✓ Miałem kontakt dziś</button>
+          </div>
+        </div>
+
+        <div id="detail-info-card" class="card hidden">
+          <div id="detail-howwemet-wrap" class="info-block hidden">
+            <div class="info-label">Skąd się znamy</div>
+            <div id="detail-howwemet" class="info-text"></div>
+          </div>
+          <div id="detail-interests-wrap" class="info-block hidden">
+            <div class="info-label">Zainteresowania</div>
+            <div id="detail-interests" class="info-text"></div>
+          </div>
+          <div id="detail-desc-wrap" class="info-block hidden">
+            <div class="info-label">Opis</div>
+            <div id="detail-desc" class="info-text"></div>
+          </div>
+        </div>
+
+        <!-- Open Tasks linked to contact -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Otwarte zadania <span id="detail-open-tasks-count" class="badge">0</span></h3>
+          </div>
+          <div id="detail-open-tasks" class="list-stack"></div>
+          <form id="detail-add-task-form" class="detail-form-stack">
+            <div class="detail-form-row">
+              <input type="text" id="detail-new-task-title" placeholder="Nowe zadanie (np. zadzwoń zapytać o...)" maxlength="160" required />
+            </div>
+            <div class="detail-form-row">
+              <input type="date" id="detail-new-task-date" min="2027-01-01" max="2027-12-31" required />
+              <button type="submit" class="btn-primary small" style="flex:1;">+ Dodaj zadanie</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Interaction Log + Completed Tasks History -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Log interakcji i historia</h3>
+          </div>
+          <form id="detail-add-log-form" class="detail-form-stack" style="margin-top:0; margin-bottom:12px;">
+            <textarea id="detail-log-text" rows="2" style="min-height:64px;" placeholder="Co się wydarzyło? (spotkanie, telefon, ważny detal...)" required></textarea>
+            <div class="detail-form-row">
+              <input type="date" id="detail-log-date" required />
+              <button type="submit" class="btn-secondary small" style="flex:1;">+ Dodaj do logu</button>
+            </div>
+          </form>
+          <div id="detail-timeline" class="list-stack"></div>
+        </div>
       </div>
     </section>
 
@@ -729,7 +1093,7 @@
         <div class="card-header">
           <h3>Wyszukiwarka 2027</h3>
         </div>
-        <input type="search" id="search-input" placeholder="Szukaj w notatkach, komentarzach i zadaniach..." />
+        <input type="search" id="search-input" placeholder="Szukaj w notatkach, komentarzach, zadaniach i kontaktach..." />
         <div id="search-results" class="search-results"></div>
       </div>
 
@@ -798,6 +1162,13 @@
       <span class="tab-icon">📝</span>
       <span class="tab-label">Dzień</span>
     </button>
+    <button class="tab-btn" data-view="people">
+      <span class="tab-icon-wrap">
+        <span class="tab-icon">👥</span>
+        <span id="people-tab-badge" class="tab-badge hidden">0</span>
+      </span>
+      <span class="tab-label">Ludzie</span>
+    </button>
     <button class="tab-btn" data-view="dict">
       <span class="tab-icon">☑️</span>
       <span class="tab-label">Słownik</span>
@@ -827,6 +1198,113 @@
           <button type="submit" class="btn-primary small">Zapisz zmiany</button>
         </div>
       </form>
+    </div>
+  </div>
+
+
+  <!-- Person Add/Edit Modal -->
+  <div id="person-modal" class="overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="person-modal-title">Nowy kontakt</h3>
+        <button id="close-person-modal" class="icon-btn" type="button">✕</button>
+      </div>
+      <form id="person-form">
+        <div class="photo-edit-row">
+          <div id="person-photo-preview" class="avatar-circle avatar-lg">?</div>
+          <div class="btn-row" style="margin-top:0;">
+            <label class="btn-secondary small file-btn">
+              + Zdjęcie
+              <input type="file" id="person-photo-input" accept="image/*" hidden />
+            </label>
+            <button id="person-photo-remove" class="btn-ghost small hidden" type="button">Usuń</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label class="field-label">Imię / ksywa *</label>
+            <input type="text" id="pf-first-name" placeholder="np. Marek" maxlength="80" required />
+          </div>
+          <div>
+            <label class="field-label">Nazwisko</label>
+            <input type="text" id="pf-last-name" placeholder="opcjonalnie" maxlength="80" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label class="field-label">Zawód</label>
+            <input type="text" id="pf-profession" placeholder="np. Architekt" maxlength="100" />
+          </div>
+          <div>
+            <label class="field-label">Firma</label>
+            <input type="text" id="pf-company" placeholder="opcjonalnie" maxlength="100" />
+          </div>
+        </div>
+
+        <label class="field-label">Urodziny (rok opcjonalny — przypomnienie 7 dni przed i w dniu)</label>
+        <div class="bday-row">
+          <select id="pf-bday-day"></select>
+          <select id="pf-bday-month"></select>
+          <input type="text" id="pf-bday-year" inputmode="numeric" placeholder="Rok" maxlength="4" />
+        </div>
+
+        <label class="field-label">Skąd się znamy</label>
+        <input type="text" id="pf-howwemet" placeholder="np. Poznani na konferencji / bar w Warszawie" maxlength="200" />
+
+        <label class="field-label">Zainteresowania</label>
+        <textarea id="pf-interests" rows="2" style="min-height:60px;" placeholder="np. kawa, narty, fotografia..."></textarea>
+
+        <label class="field-label">Opis osoby</label>
+        <textarea id="pf-desc" rows="3" style="min-height:76px;" placeholder="Ważne szczegóły, rodzina, charakter..."></textarea>
+
+        <label class="field-label">Tagi (kliknij, aby przypisać)</label>
+        <div id="pf-tags-picker" class="tag-filter-bar" style="margin-top:0; margin-bottom:6px;"></div>
+        <div class="inline-form" style="margin-top:0;">
+          <input type="text" id="pf-new-tag-input" placeholder="Nowy tag (np. Poznanie: bar)" maxlength="50" />
+          <button id="pf-add-tag-btn" class="btn-secondary small" type="button">+ Tag</button>
+        </div>
+
+        <label class="field-label">Linki / Kontakt (Instagram, telefon, www, email)</label>
+        <div id="pf-links-list"></div>
+        <button id="pf-add-link-btn" class="btn-secondary small" type="button" style="margin-top:4px;">+ Dodaj link</button>
+
+        <label class="field-label">Przypomnienie o kontakcie (blok „Do odezwania się”)</label>
+        <div class="two-col">
+          <select id="pf-cadence">
+            <option value="">Brak</option>
+            <option value="14">Co 14 dni</option>
+            <option value="30">Co 30 dni</option>
+            <option value="60">Co 60 dni</option>
+            <option value="90">Co 90 dni</option>
+            <option value="180">Co 180 dni</option>
+            <option value="custom">Własna liczba dni...</option>
+          </select>
+          <input type="text" id="pf-cadence-custom" class="hidden" inputmode="numeric" placeholder="Liczba dni (np. 45)" maxlength="4" />
+        </div>
+
+        <div class="btn-row" style="justify-content: flex-end; margin-top: 14px;">
+          <button id="cancel-person-modal" class="btn-ghost small" type="button">Anuluj</button>
+          <button type="submit" class="btn-primary small" id="save-person-btn">Zapisz kontakt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tags Dictionary Manager Modal -->
+  <div id="tags-modal" class="overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Słownik tagów</h3>
+        <button id="close-tags-modal" class="icon-btn" type="button">✕</button>
+      </div>
+      <p class="muted small" style="margin-top:0;">Edycja nazwy tagu aktualizuje wszystkie przypisane kontakty.</p>
+      <form id="add-tag-modal-form" class="inline-form" style="margin-bottom:12px;">
+        <input type="text" id="new-tag-modal-input" placeholder="Nowy tag (np. Imprezowicz)" maxlength="50" required />
+        <button type="submit" class="btn-primary small">Dodaj</button>
+      </form>
+      <div id="tags-manager-list" class="list-stack"></div>
     </div>
   </div>
 
@@ -1071,9 +1549,11 @@
       return {
         version: 1,
         year: 2027,
-        habits: [], // { id, name, startDate, endDate, order, isSocial, deleted, updatedAt }
-        tasks: [],  // { id, title, assignedDate, completedDate, deleted, updatedAt }
-        days: {},   // '2027-MM-DD': { note, noteUpdatedAt, checks, checksUpdatedAt, habitComments, habitCommentsUpdatedAt, photos }
+        habits: [],   // { id, name, startDate, endDate, order, isSocial, deleted, updatedAt }
+        tasks: [],    // { id, title, assignedDate, completedDate, deleted, contactId, autoType, updatedAt }
+        days: {},     // '2027-MM-DD': { note, noteUpdatedAt, checks, checksUpdatedAt, habitComments, habitCommentsUpdatedAt, photos }
+        contacts: [], // { id, firstName, lastName, photoId, birthdayDay, birthdayMonth, birthdayYear, howWeMet, profession, company, interests, description, links, tagIds, cadenceDays, lastContactDate, interactions, createdAt, deleted, updatedAt }
+        tags: [],     // { id, name, deleted, updatedAt }
         updatedAt: new Date().toISOString()
       };
     }
@@ -1131,10 +1611,31 @@
       }
     }
 
+    function mergeContacts(localArr = [], remoteArr = []) {
+      const map = new Map();
+      for (const c of remoteArr) map.set(c.id, { ...c, interactions: [...(c.interactions || [])] });
+      for (const c of localArr) {
+        const ex = map.get(c.id);
+        if (!ex) {
+          map.set(c.id, { ...c, interactions: [...(c.interactions || [])] });
+        } else {
+          const winner = (c.updatedAt || '') > (ex.updatedAt || '') ? { ...ex, ...c } : { ...c, ...ex };
+          winner.deleted = Boolean(ex.deleted || c.deleted);
+          winner.interactions = mergeById(c.interactions || [], ex.interactions || [], true);
+          const dates = [c.lastContactDate, ex.lastContactDate].filter(Boolean).sort();
+          winner.lastContactDate = dates.length ? dates[dates.length - 1] : null;
+          map.set(c.id, winner);
+        }
+      }
+      return Array.from(map.values());
+    }
+
     function mergeDatabases(localDb, remoteDb, baseNotesMap = {}, baseCommentsMap = {}) {
       const merged = createEmptyData();
       merged.habits = mergeById(localDb.habits, remoteDb.habits, true);
       merged.tasks = mergeById(localDb.tasks, remoteDb.tasks, true);
+      merged.tags = mergeById(localDb.tags || [], remoteDb.tags || [], true);
+      merged.contacts = mergeContacts(localDb.contacts || [], remoteDb.contacts || []);
 
       const deletedHabitIds = new Set(merged.habits.filter(h => h.deleted).map(h => h.id));
 
@@ -1462,9 +1963,16 @@
   let saveTimer = null;
   let syncTimer = null;
   let isSyncing = false;
-  let objectUrls = [];
+  const photoUrlCache = new Map();
   let activeLightboxPhotoId = null;
+  let activeLightboxReadOnly = false;
   let editingHabitId = null;
+  let selectedContactId = null;
+  let activeTagFilterId = null;
+  let editingContactId = null;
+  let draftContactPhotoId = null;
+  let draftContactPhotoBuffer = null;
+  let draftContactTagIds = new Set();
   let editRevision = 0;
   let lastInputAt = 0;
   let pendingRenderAfterBlur = false;
@@ -1673,11 +2181,20 @@
       }
 
       // Synchronous merge against the latest live in-memory `data`
-      const beforeJson = JSON.stringify({ habits: data.habits, tasks: data.tasks, days: data.days });
+      ensureCollections(data);
+      const beforeJson = JSON.stringify({
+        habits: data.habits, tasks: data.tasks, days: data.days,
+        contacts: data.contacts, tags: data.tags
+      });
       const mergedData = remoteData
         ? LocalStore.mergeDatabases(data, remoteData, baseNotesMap, baseCommentsMap)
         : data;
-      const afterJson = JSON.stringify({ habits: mergedData.habits, tasks: mergedData.tasks, days: mergedData.days });
+      ensureCollections(mergedData);
+      syncBirthdayTasksOn(mergedData);
+      const afterJson = JSON.stringify({
+        habits: mergedData.habits, tasks: mergedData.tasks, days: mergedData.days,
+        contacts: mergedData.contacts, tags: mergedData.tags
+      });
       const remoteChanged = beforeJson !== afterJson;
 
       const revAtMerge = editRevision;
@@ -1772,6 +2289,8 @@
   }
 
   async function loadPhotoBlobUrl(photoId) {
+    if (!photoId || !password) return null;
+    if (photoUrlCache.has(photoId)) return photoUrlCache.get(photoId);
     let rec = await LocalStore.getPhoto(photoId);
     if (!rec && OneDriveSync.isSignedIn() && navigator.onLine) {
       try {
@@ -1785,13 +2304,15 @@
     if (!rec) return null;
     const plainBuf = await CryptoBox.decryptBytes(rec.encBuffer, password);
     const url = URL.createObjectURL(new Blob([plainBuf], { type: 'image/jpeg' }));
-    objectUrls.push(url);
+    photoUrlCache.set(photoId, url);
     return url;
   }
 
-  function clearObjectUrls() {
-    for (const u of objectUrls) URL.revokeObjectURL(u);
-    objectUrls = [];
+  function clearObjectUrls() {}
+
+  function clearPhotoCache() {
+    for (const u of photoUrlCache.values()) URL.revokeObjectURL(u);
+    photoUrlCache.clear();
   }
 
   // --- VIEW 1: DAY ---
@@ -1902,7 +2423,8 @@
       updateSocialBadge();
     }
 
-    // 3. One-off Tasks (overdue carried forward)
+    // 3. One-off Tasks (overdue carried forward, with optional contact link)
+    populateTaskContactSelect();
     const tasksEl = document.getElementById('day-tasks');
     tasksEl.innerHTML = '';
     const visibleTasks = data.tasks.filter(t =>
@@ -1921,28 +2443,43 @@
       for (const t of visibleTasks) {
         const isDone = t.completedDate === currentDate;
         const isOverdue = !isDone && t.assignedDate < currentDate;
+        const linkedContact = t.contactId ? getContactById(t.contactId) : null;
         const row = document.createElement('div');
         row.className = `check-item${isDone ? ' done' : ''}`;
         row.innerHTML = `
           <input type="checkbox" ${isDone ? 'checked' : ''} />
           <span class="item-text"></span>
+          ${linkedContact ? '<button class="task-contact-chip" type="button"></button>' : ''}
           ${isOverdue ? `<span class="overdue-tag">z ${formatShortDate(t.assignedDate)}</span>` : ''}
-          <button class="icon-btn tiny" type="button" title="Usuń zadanie">✕</button>
+          <button class="icon-btn tiny del-task-btn" type="button" title="Usuń zadanie">✕</button>
         `;
         row.querySelector('.item-text').textContent = t.title;
+        if (linkedContact) {
+          const chip = row.querySelector('.task-contact-chip');
+          chip.textContent = '👤 ' + getContactFullName(linkedContact);
+          chip.onclick = (e) => {
+            e.stopPropagation();
+            openContactDetail(linkedContact.id);
+          };
+        }
         row.querySelector('input').addEventListener('change', (e) => {
           const curTask = data.tasks.find(x => x.id === t.id);
           if (!curTask) return;
           curTask.completedDate = e.target.checked ? currentDate : null;
           curTask.updatedAt = new Date().toISOString();
+          if (e.target.checked && curTask.contactId && curTask.autoType !== 'bday_7') {
+            bumpContactLastDate(curTask.contactId, currentDate);
+          }
           markEdited();
+          updatePeopleTabBadge();
           renderDay();
           persistLocal();
         });
-        row.querySelector('button').addEventListener('click', () => {
+        row.querySelector('.del-task-btn').addEventListener('click', () => {
           const curTask = data.tasks.find(x => x.id === t.id);
           if (!curTask) return;
           curTask.deleted = true;
+          curTask.autoCleared = false;
           curTask.updatedAt = new Date().toISOString();
           markEdited();
           renderDay();
@@ -2375,20 +2912,1135 @@
         hits.push({ date: t.completedDate || t.assignedDate, text: `Zadanie: ${t.title}` });
       }
     }
+    for (const c of getVisibleContacts()) {
+      const blob = getContactSearchBlob(c);
+      if (blob.includes(q)) {
+        const sub = [c.profession, c.company, c.howWeMet, c.interests].filter(Boolean).join(' · ');
+        hits.push({
+          date: '9999-99-99',
+          displayDate: '👤 Kontakt',
+          text: `${getContactFullName(c)}${sub ? ' — ' + sub : ''}`,
+          contactId: c.id
+        });
+      }
+    }
     hits.sort((a, b) => b.date.localeCompare(a.date));
 
     if (hits.length === 0) {
       resEl.innerHTML = '<div class="muted small">Brak wyników.</div>';
       return;
     }
-    for (const hit of hits.slice(0, 30)) {
+    for (const hit of hits.slice(0, 35)) {
       const div = document.createElement('div');
       div.className = 'search-hit';
-      div.innerHTML = `<div class="search-hit-date">${hit.date}</div><div class="search-hit-snippet"></div>`;
+      div.innerHTML = `<div class="search-hit-date"></div><div class="search-hit-snippet"></div>`;
+      div.querySelector('.search-hit-date').textContent = hit.displayDate || hit.date;
       div.querySelector('.search-hit-snippet').textContent = hit.text.slice(0, 140);
-      div.onclick = () => { currentDate = hit.date; switchView('day'); };
+      div.onclick = () => {
+        if (hit.contactId) openContactDetail(hit.contactId);
+        else { currentDate = hit.date; switchView('day'); }
+      };
       resEl.appendChild(div);
     }
+  }
+
+
+  // =========================================================================
+  // 5. PERSONAL CRM MODULE (LUDZIE, TAGI, URODZINY, KADENCJA, INTERAKCJE)
+  // =========================================================================
+  function ensureCollections(dbObj) {
+    if (!dbObj) return;
+    if (!Array.isArray(dbObj.habits)) dbObj.habits = [];
+    if (!Array.isArray(dbObj.tasks)) dbObj.tasks = [];
+    if (!dbObj.days || typeof dbObj.days !== 'object') dbObj.days = {};
+    if (!Array.isArray(dbObj.contacts)) dbObj.contacts = [];
+    if (!Array.isArray(dbObj.tags)) dbObj.tags = [];
+  }
+
+  function getVisibleTags() {
+    return ((data && data.tags) || [])
+      .filter(t => !t.deleted)
+      .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pl'));
+  }
+
+  function getTagById(id) {
+    return ((data && data.tags) || []).find(t => t.id === id && !t.deleted) || null;
+  }
+
+  function getVisibleContacts() {
+    return ((data && data.contacts) || [])
+      .filter(c => !c.deleted)
+      .sort((a, b) => getContactFullName(a).localeCompare(getContactFullName(b), 'pl'));
+  }
+
+  function getContactById(id) {
+    return ((data && data.contacts) || []).find(c => c.id === id && !c.deleted) || null;
+  }
+
+  function getContactFullName(c) {
+    return [c.firstName, c.lastName].filter(Boolean).join(' ').trim() || 'Bez nazwy';
+  }
+
+  function getContactInitials(c) {
+    const f = (c.firstName || '').trim();
+    const l = (c.lastName || '').trim();
+    if (f && l) return (f[0] + l[0]).toUpperCase();
+    return (f.slice(0, 2) || '?').toUpperCase();
+  }
+
+  function renderAvatarInto(el, contact, clickableLightbox = false) {
+    el.innerHTML = '';
+    el.textContent = getContactInitials(contact);
+    el.onclick = null;
+    if (contact.photoId) {
+      loadPhotoBlobUrl(contact.photoId).then(url => {
+        if (!url) return;
+        el.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = getContactFullName(contact);
+        el.appendChild(img);
+        if (clickableLightbox) {
+          el.onclick = () => openLightbox(contact.photoId, url, getContactFullName(contact), true);
+        }
+      });
+    }
+  }
+
+  function daysBetweenISO(laterISO, earlierISO) {
+    if (!laterISO || !earlierISO) return 0;
+    const [y1, m1, d1] = laterISO.split('-').map(Number);
+    const [y2, m2, d2] = earlierISO.split('-').map(Number);
+    const t1 = Date.UTC(y1, m1 - 1, d1);
+    const t2 = Date.UTC(y2, m2 - 1, d2);
+    return Math.floor((t1 - t2) / 86400000);
+  }
+
+  function getEffectiveLastContactDate(contact) {
+    const dates = [];
+    if (contact.lastContactDate) dates.push(contact.lastContactDate);
+    for (const i of (contact.interactions || [])) {
+      if (!i.deleted && i.date) dates.push(i.date);
+    }
+    for (const t of (data.tasks || [])) {
+      if (!t.deleted && t.contactId === contact.id && t.completedDate && t.autoType !== 'bday_7') {
+        dates.push(t.completedDate);
+      }
+    }
+    if (dates.length === 0) return null;
+    dates.sort();
+    return dates[dates.length - 1];
+  }
+
+  function getContactCadenceStatus(contact) {
+    const today = getEffectiveToday();
+    const lastDate = getEffectiveLastContactDate(contact);
+    const baseline = lastDate || (contact.createdAt ? contact.createdAt.slice(0, 10) : today);
+    const daysSince = Math.max(0, daysBetweenISO(today, baseline));
+    const cadence = Number(contact.cadenceDays) || 0;
+    const isDue = cadence > 0 && daysSince >= cadence;
+    return { lastDate, daysSince, cadence, isDue, overdueBy: isDue ? (daysSince - cadence) : 0 };
+  }
+
+  function bumpContactLastDate(contactId, isoDate) {
+    const c = getContactById(contactId);
+    if (!c) return;
+    if (!c.lastContactDate || isoDate > c.lastContactDate) {
+      c.lastContactDate = isoDate;
+      c.updatedAt = new Date().toISOString();
+    }
+  }
+
+  function normalizeLinkHref(rawUrl) {
+    const u = (rawUrl || '').trim();
+    if (!u) return '#';
+    if (/^(https?:\/\/|mailto:|tel:)/i.test(u)) return u;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u)) return 'mailto:' + u;
+    if (/^\+?[\d\s\-()]{6,}$/.test(u)) return 'tel:' + u.replace(/[\s\-()]/g, '');
+    return 'https://' + u;
+  }
+
+  function getLinkDisplayLabel(link) {
+    if (link.label && link.label.trim()) return link.label.trim();
+    const u = (link.url || '').trim();
+    try {
+      const parsed = new URL(normalizeLinkHref(u));
+      if (parsed.protocol === 'tel:') return '📞 ' + u;
+      if (parsed.protocol === 'mailto:') return '✉️ ' + u;
+      return parsed.hostname.replace(/^www\./, '');
+    } catch {
+      return u.slice(0, 30);
+    }
+  }
+
+  function formatBirthdayDisplay(c) {
+    if (!c.birthdayDay || !c.birthdayMonth) return '';
+    const mName = MONTHS_GEN[c.birthdayMonth - 1] || '';
+    let str = `🎂 ${c.birthdayDay} ${mName}`;
+    if (c.birthdayYear) {
+      const age2027 = 2027 - Number(c.birthdayYear);
+      if (age2027 > 0 && age2027 < 130) str += ` ${c.birthdayYear} (${age2027} l. w 2027)`;
+      else str += ` ${c.birthdayYear}`;
+    }
+    return str;
+  }
+
+  // Deterministic birthday auto-tasks (7 days before & on the day in 2027) — zero sync duplicates
+  function syncBirthdayTasksOn(dbObj) {
+    ensureCollections(dbObj);
+    let changed = false;
+    const now = new Date().toISOString();
+    const daysInMonth2027 = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+    for (const c of dbObj.contacts) {
+      const id0 = `bday-2027-0-${c.id}`;
+      const id7 = `bday-2027-7-${c.id}`;
+      const hasValidBday = !c.deleted && c.birthdayDay >= 1 && c.birthdayMonth >= 1 && c.birthdayMonth <= 12;
+
+      if (!hasValidBday) {
+        for (const tid of [id0, id7]) {
+          const ex = dbObj.tasks.find(t => t.id === tid);
+          if (ex && !ex.deleted && !ex.completedDate) {
+            ex.deleted = true;
+            ex.autoCleared = true;
+            ex.updatedAt = now;
+            changed = true;
+          }
+        }
+        continue;
+      }
+
+      const m = Number(c.birthdayMonth);
+      const d = Math.min(Number(c.birthdayDay), daysInMonth2027[m - 1]);
+      const bdayDate = `2027-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const rawPre = new Date(Date.UTC(2027, m - 1, d - 7)).toISOString().slice(0, 10);
+      const preDate = rawPre < '2027-01-01' ? '2027-01-01' : rawPre;
+
+      const fullName = getContactFullName(c);
+      const ageNum = c.birthdayYear ? (2027 - Number(c.birthdayYear)) : 0;
+      const ageSuffix = (ageNum > 0 && ageNum < 130) ? ` (${ageNum} l.)` : '';
+
+      const specs = [
+        { id: id0, date: bdayDate, autoType: 'bday_0', title: `🎂 Urodziny: ${fullName}${ageSuffix}` }
+      ];
+      if (bdayDate !== '2027-01-01') {
+        specs.push({
+          id: id7, date: preDate, autoType: 'bday_7',
+          title: `🎁 Za 7 dni urodziny: ${fullName} (${formatShortDate(bdayDate)})${ageSuffix}`
+        });
+      }
+
+      for (const spec of specs) {
+        const ex = dbObj.tasks.find(t => t.id === spec.id);
+        if (!ex) {
+          dbObj.tasks.push({
+            id: spec.id,
+            title: spec.title,
+            assignedDate: spec.date,
+            completedDate: null,
+            deleted: false,
+            autoCleared: false,
+            contactId: c.id,
+            autoType: spec.autoType,
+            updatedAt: c.updatedAt || now
+          });
+          changed = true;
+        } else if (ex.deleted && ex.autoCleared && !ex.completedDate) {
+          ex.deleted = false;
+          ex.autoCleared = false;
+          ex.title = spec.title;
+          ex.assignedDate = spec.date;
+          ex.contactId = c.id;
+          ex.autoType = spec.autoType;
+          ex.updatedAt = now;
+          changed = true;
+        } else if (!ex.deleted && !ex.completedDate) {
+          if (ex.title !== spec.title || ex.assignedDate !== spec.date || ex.contactId !== c.id) {
+            ex.title = spec.title;
+            ex.assignedDate = spec.date;
+            ex.contactId = c.id;
+            ex.autoType = spec.autoType;
+            ex.updatedAt = now;
+            changed = true;
+          }
+        }
+      }
+
+      if (bdayDate === '2027-01-01') {
+        const ex7 = dbObj.tasks.find(t => t.id === id7);
+        if (ex7 && !ex7.deleted && !ex7.completedDate) {
+          ex7.deleted = true;
+          ex7.autoCleared = true;
+          ex7.updatedAt = now;
+          changed = true;
+        }
+      }
+    }
+
+    return changed;
+  }
+
+  function populateTaskContactSelect() {
+    const sel = document.getElementById('new-task-contact');
+    if (!sel || !data) return;
+    const prevVal = sel.value;
+    const contacts = getVisibleContacts();
+    sel.innerHTML = '<option value="">Powiąż z osobą (opcjonalnie)...</option>';
+    for (const c of contacts) {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = `👤 ${getContactFullName(c)}`;
+      sel.appendChild(opt);
+    }
+    if (prevVal && contacts.some(c => c.id === prevVal)) sel.value = prevVal;
+    sel.classList.toggle('hidden', contacts.length === 0);
+  }
+
+  function updatePeopleTabBadge() {
+    const badge = document.getElementById('people-tab-badge');
+    if (!badge || !data) return;
+    const dueCount = getVisibleContacts().filter(c => getContactCadenceStatus(c).isDue).length;
+    badge.textContent = dueCount > 99 ? '99+' : String(dueCount);
+    badge.classList.toggle('hidden', dueCount === 0);
+  }
+
+  function getContactSearchBlob(c) {
+    const tagNames = (c.tagIds || []).map(tid => {
+      const tg = getTagById(tid);
+      return tg ? tg.name : '';
+    }).join(' ');
+    const linksText = (c.links || []).map(l => `${l.label || ''} ${l.url || ''}`).join(' ');
+    const logsText = (c.interactions || []).filter(i => !i.deleted).map(i => i.text || '').join(' ');
+    return [
+      c.firstName, c.lastName, c.profession, c.company,
+      c.howWeMet, c.interests, c.description, tagNames, linksText, logsText
+    ].filter(Boolean).join(' ').toLowerCase();
+  }
+
+  function openContactDetail(contactId) {
+    selectedContactId = contactId;
+    if (activeView !== 'people') switchView('people');
+    else renderPeopleView();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function renderPeopleView() {
+    if (!data) return;
+    ensureCollections(data);
+    const listPanel = document.getElementById('people-list-panel');
+    const detailPanel = document.getElementById('people-detail-panel');
+
+    if (selectedContactId && getContactById(selectedContactId)) {
+      listPanel.classList.add('hidden');
+      detailPanel.classList.remove('hidden');
+      renderContactDetail(getContactById(selectedContactId));
+    } else {
+      selectedContactId = null;
+      detailPanel.classList.add('hidden');
+      listPanel.classList.remove('hidden');
+      renderPeopleList();
+    }
+  }
+
+  function renderPeopleList() {
+    const contacts = getVisibleContacts();
+    const tags = getVisibleTags();
+
+    if (activeTagFilterId && !tags.some(t => t.id === activeTagFilterId)) {
+      activeTagFilterId = null;
+    }
+
+    // 1. Tag Filter Bar (single-select)
+    const tagBar = document.getElementById('people-tag-filters');
+    tagBar.innerHTML = '';
+    if (tags.length > 0) {
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `tag-chip${!activeTagFilterId ? ' active' : ''}`;
+      allBtn.textContent = `Wszyscy (${contacts.length})`;
+      allBtn.onclick = () => { activeTagFilterId = null; renderPeopleList(); };
+      tagBar.appendChild(allBtn);
+
+      for (const tg of tags) {
+        const cnt = contacts.filter(c => (c.tagIds || []).includes(tg.id)).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tag-chip${activeTagFilterId === tg.id ? ' active' : ''}`;
+        btn.textContent = `${tg.name} (${cnt})`;
+        btn.onclick = () => {
+          activeTagFilterId = activeTagFilterId === tg.id ? null : tg.id;
+          renderPeopleList();
+        };
+        tagBar.appendChild(btn);
+      }
+    }
+
+    // 2. "Do odezwania się" block (top of Ludzie tab)
+    const dueContacts = contacts
+      .map(c => ({ c, st: getContactCadenceStatus(c) }))
+      .filter(x => x.st.isDue)
+      .sort((a, b) => b.st.overdueBy - a.st.overdueBy);
+
+    const dueCard = document.getElementById('people-due-card');
+    const dueList = document.getElementById('people-due-list');
+    dueList.innerHTML = '';
+    document.getElementById('people-due-count').textContent = dueContacts.length;
+
+    if (dueContacts.length === 0) {
+      dueCard.classList.add('hidden');
+    } else {
+      dueCard.classList.remove('hidden');
+      for (const { c, st } of dueContacts) {
+        const row = document.createElement('div');
+        row.className = 'due-row';
+        row.innerHTML = `
+          <div class="due-row-main">
+            <div class="avatar-circle"></div>
+            <div class="person-info">
+              <div class="person-name"></div>
+              <div class="person-sub"></div>
+            </div>
+          </div>
+          <button class="btn-amber small" type="button" title="Zaznacz kontakt dzisiaj">✓ Dziś</button>
+        `;
+        renderAvatarInto(row.querySelector('.avatar-circle'), c, false);
+        row.querySelector('.person-name').textContent = getContactFullName(c);
+        row.querySelector('.person-sub').textContent = st.lastDate
+          ? `${st.daysSince} dni temu · kadencja co ${st.cadence} dni`
+          : `Brak kontaktu (${st.daysSince} dni) · co ${st.cadence} dni`;
+        row.querySelector('.due-row-main').onclick = () => openContactDetail(c.id);
+        row.querySelector('button').onclick = () => {
+          bumpContactLastDate(c.id, getEffectiveToday());
+          markEdited();
+          updatePeopleTabBadge();
+          renderPeopleList();
+          persistLocal();
+          toast(`Odnotowano kontakt: ${getContactFullName(c)}`);
+        };
+        dueList.appendChild(row);
+      }
+    }
+
+    // 3. Filtered Contacts List
+    const q = (document.getElementById('people-search').value || '').trim().toLowerCase();
+    const filtered = contacts.filter(c => {
+      if (activeTagFilterId && !(c.tagIds || []).includes(activeTagFilterId)) return false;
+      if (q && !getContactSearchBlob(c).includes(q)) return false;
+      return true;
+    });
+
+    document.getElementById('people-total-count').textContent = filtered.length;
+    const listEl = document.getElementById('people-list');
+    listEl.innerHTML = '';
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = contacts.length === 0
+        ? '<div class="muted small">Brak kontaktów. Kliknij „+ Dodaj osobę”, aby dodać pierwszą znajomość (wystarczy samo imię).</div>'
+        : '<div class="muted small">Brak osób pasujących do filtra.</div>';
+      return;
+    }
+
+    for (const c of filtered) {
+      const row = document.createElement('div');
+      row.className = 'person-row';
+      row.innerHTML = `
+        <div class="avatar-circle"></div>
+        <div class="person-info">
+          <div class="person-name"></div>
+          <div class="person-sub"></div>
+          <div class="person-tags"></div>
+        </div>
+      `;
+      renderAvatarInto(row.querySelector('.avatar-circle'), c, false);
+      row.querySelector('.person-name').textContent = getContactFullName(c);
+      const subParts = [c.profession, c.company].filter(Boolean);
+      const subEl = row.querySelector('.person-sub');
+      if (subParts.length) subEl.textContent = subParts.join(' · ');
+      else if (c.howWeMet) subEl.textContent = c.howWeMet;
+      else subEl.classList.add('hidden');
+
+      const tagsWrap = row.querySelector('.person-tags');
+      const cTags = (c.tagIds || []).map(getTagById).filter(Boolean);
+      if (cTags.length === 0) {
+        tagsWrap.classList.add('hidden');
+      } else {
+        for (const tg of cTags) {
+          const pill = document.createElement('span');
+          pill.className = 'tag-pill';
+          pill.textContent = tg.name;
+          pill.onclick = (e) => {
+            e.stopPropagation();
+            activeTagFilterId = tg.id;
+            renderPeopleList();
+          };
+          tagsWrap.appendChild(pill);
+        }
+      }
+
+      if (c.birthdayDay && c.birthdayMonth) {
+        const bp = document.createElement('span');
+        bp.className = 'bday-pill';
+        bp.textContent = `🎂 ${String(c.birthdayDay).padStart(2, '0')}.${String(c.birthdayMonth).padStart(2, '0')}`;
+        row.appendChild(bp);
+      }
+
+      row.onclick = () => openContactDetail(c.id);
+      listEl.appendChild(row);
+    }
+  }
+
+  function renderContactDetail(c) {
+    renderAvatarInto(document.getElementById('detail-avatar'), c, true);
+    document.getElementById('detail-name').textContent = getContactFullName(c);
+
+    const workEl = document.getElementById('detail-work');
+    const workStr = [c.profession, c.company].filter(Boolean).join(' @ ');
+    workEl.textContent = workStr;
+    workEl.classList.toggle('hidden', !workStr);
+
+    const bdayEl = document.getElementById('detail-bday');
+    const bdayStr = formatBirthdayDisplay(c);
+    bdayEl.textContent = bdayStr;
+    bdayEl.classList.toggle('hidden', !bdayStr);
+
+    const tagsEl = document.getElementById('detail-tags');
+    tagsEl.innerHTML = '';
+    for (const tg of (c.tagIds || []).map(getTagById).filter(Boolean)) {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'tag-pill';
+      pill.textContent = tg.name;
+      pill.onclick = () => {
+        selectedContactId = null;
+        activeTagFilterId = tg.id;
+        renderPeopleView();
+      };
+      tagsEl.appendChild(pill);
+    }
+
+    // Clickable Links (open in new tab)
+    const linksEl = document.getElementById('detail-links');
+    linksEl.innerHTML = '';
+    const validLinks = (c.links || []).filter(l => l.url && l.url.trim());
+    linksEl.classList.toggle('hidden', validLinks.length === 0);
+    for (const l of validLinks) {
+      const a = document.createElement('a');
+      a.className = 'link-pill';
+      const href = normalizeLinkHref(l.url);
+      a.href = href;
+      if (!href.startsWith('tel:') && !href.startsWith('mailto:')) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+      a.textContent = '🔗 ' + getLinkDisplayLabel(l);
+      linksEl.appendChild(a);
+    }
+
+    // Cadence & Last contact status
+    const st = getContactCadenceStatus(c);
+    let statusStr = st.lastDate
+      ? (st.daysSince === 0 ? 'Ostatni kontakt: dziś' : `Ostatni kontakt: ${st.daysSince} dni temu (${st.lastDate})`)
+      : 'Brak zapisanego kontaktu';
+    if (st.cadence > 0) statusStr += ` · co ${st.cadence} dni`;
+    document.getElementById('detail-contact-status').textContent = statusStr;
+
+    // Info Card
+    const setInfoBlock = (wrapId, textId, val) => {
+      const hasVal = Boolean(val && val.trim());
+      document.getElementById(wrapId).classList.toggle('hidden', !hasVal);
+      if (hasVal) document.getElementById(textId).textContent = val;
+      return hasVal;
+    };
+    const hasAnyInfo =
+      setInfoBlock('detail-howwemet-wrap', 'detail-howwemet', c.howWeMet) |
+      setInfoBlock('detail-interests-wrap', 'detail-interests', c.interests) |
+      setInfoBlock('detail-desc-wrap', 'detail-desc', c.description);
+    document.getElementById('detail-info-card').classList.toggle('hidden', !hasAnyInfo);
+
+    // Default dates on forms
+    const taskDateInp = document.getElementById('detail-new-task-date');
+    if (!taskDateInp.value) taskDateInp.value = getEffectiveToday();
+    const logDateInp = document.getElementById('detail-log-date');
+    if (!logDateInp.value) logDateInp.value = toISODate(new Date());
+
+    // Open Tasks for this contact
+    const openTasks = (data.tasks || [])
+      .filter(t => !t.deleted && t.contactId === c.id && !t.completedDate)
+      .sort((a, b) => (a.assignedDate || '').localeCompare(b.assignedDate || ''));
+
+    document.getElementById('detail-open-tasks-count').textContent = openTasks.length;
+    const openEl = document.getElementById('detail-open-tasks');
+    openEl.innerHTML = '';
+
+    if (openTasks.length === 0) {
+      openEl.innerHTML = '<div class="muted small">Brak otwartych zadań dla tej osoby.</div>';
+    } else {
+      const today = getEffectiveToday();
+      for (const t of openTasks) {
+        const isOverdue = t.assignedDate < today;
+        const row = document.createElement('div');
+        row.className = 'check-item';
+        row.innerHTML = `
+          <input type="checkbox" />
+          <span class="item-text"></span>
+          <button class="task-contact-chip" type="button" title="Przejdź do tego dnia">${formatShortDate(t.assignedDate)}</button>
+          ${isOverdue ? '<span class="overdue-tag">zaległe</span>' : ''}
+          <button class="icon-btn tiny del-btn" type="button" title="Usuń zadanie">✕</button>
+        `;
+        row.querySelector('.item-text').textContent = t.title;
+        row.querySelector('.task-contact-chip').onclick = () => {
+          currentDate = t.assignedDate;
+          switchView('day');
+        };
+        row.querySelector('input').addEventListener('change', (e) => {
+          const curTask = data.tasks.find(x => x.id === t.id);
+          if (!curTask) return;
+          curTask.completedDate = e.target.checked ? getEffectiveToday() : null;
+          curTask.updatedAt = new Date().toISOString();
+          if (e.target.checked && curTask.autoType !== 'bday_7') {
+            bumpContactLastDate(c.id, getEffectiveToday());
+          }
+          markEdited();
+          updatePeopleTabBadge();
+          renderContactDetail(c);
+          persistLocal();
+        });
+        row.querySelector('.del-btn').addEventListener('click', () => {
+          const curTask = data.tasks.find(x => x.id === t.id);
+          if (!curTask) return;
+          curTask.deleted = true;
+          curTask.autoCleared = false;
+          curTask.updatedAt = new Date().toISOString();
+          markEdited();
+          renderContactDetail(c);
+          persistLocal();
+        });
+        openEl.appendChild(row);
+      }
+    }
+
+    // Unified Timeline: Interaction logs + Completed tasks (newest first)
+    const timeline = [];
+    for (const i of (c.interactions || [])) {
+      if (!i.deleted) {
+        timeline.push({ kind: 'log', id: i.id, date: i.date || '', text: i.text || '', ts: i.updatedAt || '' });
+      }
+    }
+    for (const t of (data.tasks || [])) {
+      if (!t.deleted && t.contactId === c.id && t.completedDate) {
+        timeline.push({ kind: 'task', id: t.id, date: t.completedDate, text: t.title, ts: t.updatedAt || '' });
+      }
+    }
+    timeline.sort((a, b) => b.date.localeCompare(a.date) || b.ts.localeCompare(a.ts));
+
+    const tlEl = document.getElementById('detail-timeline');
+    tlEl.innerHTML = '';
+    if (timeline.length === 0) {
+      tlEl.innerHTML = '<div class="muted small">Brak wpisów w historii. Dodaj pierwszy wpis powyżej.</div>';
+    } else {
+      for (const item of timeline) {
+        const row = document.createElement('div');
+        row.className = 'timeline-item';
+        row.innerHTML = `
+          <span class="timeline-icon">${item.kind === 'log' ? '💬' : '☑️'}</span>
+          <div class="timeline-body">
+            <div class="timeline-date"></div>
+            <div class="timeline-text"></div>
+          </div>
+          ${item.kind === 'log' ? '<button class="icon-btn tiny del-log-btn" type="button" title="Usuń wpis">✕</button>' : ''}
+        `;
+        row.querySelector('.timeline-date').textContent = item.date + (item.kind === 'task' ? ' · Ukończone zadanie' : '');
+        row.querySelector('.timeline-text').textContent = item.text;
+        if (item.kind === 'log') {
+          row.querySelector('.del-log-btn').onclick = () => {
+            if (!confirm('Usunąć ten wpis z logu?')) return;
+            const rec = (c.interactions || []).find(x => x.id === item.id);
+            if (rec) {
+              rec.deleted = true;
+              rec.updatedAt = new Date().toISOString();
+              c.updatedAt = new Date().toISOString();
+              markEdited();
+              updatePeopleTabBadge();
+              renderContactDetail(c);
+              persistLocal();
+            }
+          };
+        }
+        tlEl.appendChild(row);
+      }
+    }
+  }
+
+  // --- PERSON ADD / EDIT MODAL HELPERS ---
+  function initBirthdaySelects() {
+    const daySel = document.getElementById('pf-bday-day');
+    const monthSel = document.getElementById('pf-bday-month');
+    if (daySel.options.length === 0) {
+      daySel.innerHTML = '<option value="">Dzień</option>';
+      for (let i = 1; i <= 31; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = i;
+        daySel.appendChild(opt);
+      }
+    }
+    if (monthSel.options.length === 0) {
+      monthSel.innerHTML = '<option value="">Miesiąc</option>';
+      MONTHS_PL.forEach((name, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx + 1;
+        opt.textContent = name;
+        monthSel.appendChild(opt);
+      });
+    }
+  }
+
+  function renderFormTagPicker() {
+    const wrap = document.getElementById('pf-tags-picker');
+    wrap.innerHTML = '';
+    const tags = getVisibleTags();
+    if (tags.length === 0) {
+      wrap.innerHTML = '<span class="muted tiny">Brak tagów — dodaj pierwszy poniżej.</span>';
+      return;
+    }
+    for (const tg of tags) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `tag-chip${draftContactTagIds.has(tg.id) ? ' active' : ''}`;
+      btn.textContent = tg.name;
+      btn.onclick = () => {
+        if (draftContactTagIds.has(tg.id)) draftContactTagIds.delete(tg.id);
+        else draftContactTagIds.add(tg.id);
+        renderFormTagPicker();
+      };
+      wrap.appendChild(btn);
+    }
+  }
+
+  function addLinkFormRow(label = '', url = '') {
+    const container = document.getElementById('pf-links-list');
+    const row = document.createElement('div');
+    row.className = 'link-edit-row';
+    row.innerHTML = `
+      <input type="text" class="pf-link-label" placeholder="Nazwa (np. IG)" maxlength="40" />
+      <input type="text" class="pf-link-url" placeholder="Link lub telefon" maxlength="300" />
+      <button type="button" class="icon-btn tiny" title="Usuń link">✕</button>
+    `;
+    row.querySelector('.pf-link-label').value = label;
+    row.querySelector('.pf-link-url').value = url;
+    row.querySelector('button').onclick = () => row.remove();
+    container.appendChild(row);
+  }
+
+  function openPersonModal(contact = null) {
+    initBirthdaySelects();
+    editingContactId = contact ? contact.id : null;
+    draftContactPhotoId = contact ? (contact.photoId || null) : null;
+    draftContactPhotoBuffer = null;
+    draftContactTagIds = new Set(contact ? (contact.tagIds || []) : []);
+
+    document.getElementById('person-modal-title').textContent = contact ? 'Edytuj kontakt' : 'Nowy kontakt';
+    document.getElementById('pf-first-name').value = contact ? (contact.firstName || '') : '';
+    document.getElementById('pf-last-name').value = contact ? (contact.lastName || '') : '';
+    document.getElementById('pf-profession').value = contact ? (contact.profession || '') : '';
+    document.getElementById('pf-company').value = contact ? (contact.company || '') : '';
+    document.getElementById('pf-bday-day').value = contact && contact.birthdayDay ? String(contact.birthdayDay) : '';
+    document.getElementById('pf-bday-month').value = contact && contact.birthdayMonth ? String(contact.birthdayMonth) : '';
+    document.getElementById('pf-bday-year').value = contact && contact.birthdayYear ? String(contact.birthdayYear) : '';
+    document.getElementById('pf-howwemet').value = contact ? (contact.howWeMet || '') : '';
+    document.getElementById('pf-interests').value = contact ? (contact.interests || '') : '';
+    document.getElementById('pf-desc').value = contact ? (contact.description || '') : '';
+    document.getElementById('pf-new-tag-input').value = '';
+    document.getElementById('person-photo-input').value = '';
+
+    const prevEl = document.getElementById('person-photo-preview');
+    const rmBtn = document.getElementById('person-photo-remove');
+    if (contact && contact.photoId) {
+      renderAvatarInto(prevEl, contact, false);
+      rmBtn.classList.remove('hidden');
+    } else {
+      prevEl.innerHTML = '';
+      prevEl.textContent = contact ? getContactInitials(contact) : '👤';
+      rmBtn.classList.add('hidden');
+    }
+
+    renderFormTagPicker();
+
+    const linksList = document.getElementById('pf-links-list');
+    linksList.innerHTML = '';
+    const existingLinks = contact && Array.isArray(contact.links) ? contact.links : [];
+    if (existingLinks.length > 0) {
+      for (const l of existingLinks) addLinkFormRow(l.label || '', l.url || '');
+    } else {
+      addLinkFormRow();
+    }
+
+    const cadSel = document.getElementById('pf-cadence');
+    const cadCustom = document.getElementById('pf-cadence-custom');
+    const cadVal = contact && contact.cadenceDays ? String(contact.cadenceDays) : '';
+    const presets = ['', '14', '30', '60', '90', '180'];
+    if (presets.includes(cadVal)) {
+      cadSel.value = cadVal;
+      cadCustom.value = '';
+      cadCustom.classList.add('hidden');
+    } else {
+      cadSel.value = 'custom';
+      cadCustom.value = cadVal;
+      cadCustom.classList.remove('hidden');
+    }
+
+    document.getElementById('person-modal').classList.remove('hidden');
+    setTimeout(() => document.getElementById('pf-first-name').focus(), 40);
+  }
+
+  function closePersonModal() {
+    editingContactId = null;
+    draftContactPhotoBuffer = null;
+    document.getElementById('person-modal').classList.add('hidden');
+  }
+
+  function renderTagsManager() {
+    const listEl = document.getElementById('tags-manager-list');
+    listEl.innerHTML = '';
+    const tags = getVisibleTags();
+    const contacts = getVisibleContacts();
+    if (tags.length === 0) {
+      listEl.innerHTML = '<div class="muted small">Brak tagów. Dodaj pierwszy powyżej.</div>';
+      return;
+    }
+    for (const tg of tags) {
+      const cnt = contacts.filter(c => (c.tagIds || []).includes(tg.id)).length;
+      const row = document.createElement('div');
+      row.className = 'tag-mgr-row';
+      row.innerHTML = `
+        <div class="dict-info">
+          <div class="dict-name"></div>
+          <div class="dict-meta">${cnt} os.</div>
+        </div>
+        <div class="item-actions">
+          <button class="btn-secondary small rename-tag-btn" type="button">Edytuj</button>
+          <button class="btn-danger small del-tag-btn" type="button">🗑️</button>
+        </div>
+      `;
+      row.querySelector('.dict-name').textContent = tg.name;
+      row.querySelector('.rename-tag-btn').onclick = () => {
+        const next = prompt('Nowa nazwa tagu (zaktualizuje wszystkie kontakty):', tg.name);
+        if (next && next.trim()) {
+          tg.name = next.trim();
+          tg.updatedAt = new Date().toISOString();
+          markEdited();
+          renderTagsManager();
+          if (activeView === 'people') renderPeopleView();
+          persistLocal();
+        }
+      };
+      row.querySelector('.del-tag-btn').onclick = () => {
+        if (!confirm(`Usunąć tag "${tg.name}" ze słownika i ze wszystkich kontaktów?`)) return;
+        tg.deleted = true;
+        tg.updatedAt = new Date().toISOString();
+        for (const c of data.contacts || []) {
+          if (Array.isArray(c.tagIds) && c.tagIds.includes(tg.id)) {
+            c.tagIds = c.tagIds.filter(id => id !== tg.id);
+            c.updatedAt = tg.updatedAt;
+          }
+        }
+        if (activeTagFilterId === tg.id) activeTagFilterId = null;
+        markEdited();
+        renderTagsManager();
+        if (activeView === 'people') renderPeopleView();
+        persistLocal();
+      };
+      listEl.appendChild(row);
+    }
+  }
+
+  function bindCrmEvents() {
+    document.getElementById('people-search').addEventListener('input', () => renderPeopleList());
+    document.getElementById('add-person-btn').onclick = () => openPersonModal(null);
+    document.getElementById('manage-tags-btn').onclick = () => {
+      renderTagsManager();
+      document.getElementById('tags-modal').classList.remove('hidden');
+    };
+    document.getElementById('close-tags-modal').onclick = () => {
+      document.getElementById('tags-modal').classList.add('hidden');
+    };
+
+    document.getElementById('add-tag-modal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!data) return;
+      const inp = document.getElementById('new-tag-modal-input');
+      const name = inp.value.trim();
+      if (!name) return;
+      const existing = getVisibleTags().find(t => t.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        toast('Taki tag już istnieje');
+        return;
+      }
+      data.tags.push({ id: uid(), name, deleted: false, updatedAt: new Date().toISOString() });
+      inp.value = '';
+      markEdited();
+      renderTagsManager();
+      if (activeView === 'people') renderPeopleView();
+      persistLocal();
+    });
+
+    document.getElementById('person-back-btn').onclick = () => {
+      selectedContactId = null;
+      renderPeopleView();
+    };
+    document.getElementById('person-edit-btn').onclick = () => {
+      const c = getContactById(selectedContactId);
+      if (c) openPersonModal(c);
+    };
+    document.getElementById('person-delete-btn').onclick = async () => {
+      const c = getContactById(selectedContactId);
+      if (!c || !confirm(`Usunąć kontakt "${getContactFullName(c)}" wraz z jego historią i zadaniami urodzinowymi?`)) return;
+      c.deleted = true;
+      c.updatedAt = new Date().toISOString();
+      if (c.photoId) {
+        if (photoUrlCache.has(c.photoId)) {
+          URL.revokeObjectURL(photoUrlCache.get(c.photoId));
+          photoUrlCache.delete(c.photoId);
+        }
+        await LocalStore.deletePhoto(c.photoId);
+        if (OneDriveSync.isSignedIn() && navigator.onLine) {
+          OneDriveSync.deleteFile(`/photos/${c.photoId}.enc`).catch(() => {});
+        }
+      }
+      syncBirthdayTasksOn(data);
+      selectedContactId = null;
+      markEdited();
+      updatePeopleTabBadge();
+      renderPeopleView();
+      persistLocal();
+      toast('Usunięto kontakt');
+    };
+
+    document.getElementById('detail-contact-today-btn').onclick = () => {
+      const c = getContactById(selectedContactId);
+      if (!c) return;
+      bumpContactLastDate(c.id, getEffectiveToday());
+      markEdited();
+      updatePeopleTabBadge();
+      renderContactDetail(c);
+      persistLocal();
+      toast('Zapisano kontakt na dziś');
+    };
+
+    document.getElementById('detail-add-task-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const c = getContactById(selectedContactId);
+      if (!c) return;
+      const titleInp = document.getElementById('detail-new-task-title');
+      const dateInp = document.getElementById('detail-new-task-date');
+      const title = titleInp.value.trim();
+      const assignedDate = dateInp.value || getEffectiveToday();
+      if (!title) return;
+      data.tasks.push({
+        id: uid(),
+        title,
+        assignedDate,
+        completedDate: null,
+        deleted: false,
+        contactId: c.id,
+        autoType: null,
+        updatedAt: new Date().toISOString()
+      });
+      titleInp.value = '';
+      dateInp.value = getEffectiveToday();
+      markEdited();
+      renderContactDetail(c);
+      persistLocal();
+      toast('Dodano zadanie');
+    });
+
+    document.getElementById('detail-add-log-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const c = getContactById(selectedContactId);
+      if (!c) return;
+      const textInp = document.getElementById('detail-log-text');
+      const dateInp = document.getElementById('detail-log-date');
+      const text = textInp.value.trim();
+      const logDate = dateInp.value || getEffectiveToday();
+      if (!text) return;
+      if (!Array.isArray(c.interactions)) c.interactions = [];
+      const now = new Date().toISOString();
+      c.interactions.push({ id: uid(), date: logDate, text, deleted: false, updatedAt: now });
+      bumpContactLastDate(c.id, logDate);
+      c.updatedAt = now;
+      textInp.value = '';
+      dateInp.value = toISODate(new Date());
+      markEdited();
+      updatePeopleTabBadge();
+      renderContactDetail(c);
+      persistLocal();
+      toast('Dodano do logu interakcji');
+    });
+
+    document.getElementById('close-person-modal').onclick = closePersonModal;
+    document.getElementById('cancel-person-modal').onclick = closePersonModal;
+
+    document.getElementById('pf-cadence').addEventListener('change', (e) => {
+      const custom = document.getElementById('pf-cadence-custom');
+      custom.classList.toggle('hidden', e.target.value !== 'custom');
+      if (e.target.value === 'custom') custom.focus();
+    });
+
+    document.getElementById('pf-add-link-btn').onclick = () => addLinkFormRow();
+
+    document.getElementById('pf-add-tag-btn').onclick = () => {
+      if (!data) return;
+      const inp = document.getElementById('pf-new-tag-input');
+      const name = inp.value.trim();
+      if (!name) return;
+      let tg = getVisibleTags().find(t => t.name.toLowerCase() === name.toLowerCase());
+      if (!tg) {
+        tg = { id: uid(), name, deleted: false, updatedAt: new Date().toISOString() };
+        data.tags.push(tg);
+        markEdited();
+      }
+      draftContactTagIds.add(tg.id);
+      inp.value = '';
+      renderFormTagPicker();
+    };
+
+    document.getElementById('person-photo-input').addEventListener('change', async (e) => {
+      const file = (e.target.files || [])[0];
+      if (!file) return;
+      try {
+        const jpegBuf = await compressImage(file, 512, 0.84);
+        draftContactPhotoBuffer = jpegBuf;
+        const previewUrl = URL.createObjectURL(new Blob([jpegBuf], { type: 'image/jpeg' }));
+        const prevEl = document.getElementById('person-photo-preview');
+        prevEl.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = previewUrl;
+        prevEl.appendChild(img);
+        document.getElementById('person-photo-remove').classList.remove('hidden');
+      } catch (err) {
+        toast('Błąd zdjęcia: ' + err.message);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('person-photo-remove').onclick = () => {
+      draftContactPhotoId = null;
+      draftContactPhotoBuffer = null;
+      const prevEl = document.getElementById('person-photo-preview');
+      prevEl.innerHTML = '';
+      prevEl.textContent = '👤';
+      document.getElementById('person-photo-remove').classList.add('hidden');
+    };
+
+    document.getElementById('person-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!data || !password) return;
+
+      const firstName = document.getElementById('pf-first-name').value.trim();
+      if (!firstName) return;
+
+      const lastName = document.getElementById('pf-last-name').value.trim();
+      const profession = document.getElementById('pf-profession').value.trim();
+      const company = document.getElementById('pf-company').value.trim();
+      const bDay = Number(document.getElementById('pf-bday-day').value) || null;
+      const bMonth = Number(document.getElementById('pf-bday-month').value) || null;
+      const bYearRaw = document.getElementById('pf-bday-year').value.trim();
+      const bYear = /^\d{4}$/.test(bYearRaw) ? Number(bYearRaw) : null;
+      const howWeMet = document.getElementById('pf-howwemet').value.trim();
+      const interests = document.getElementById('pf-interests').value.trim();
+      const description = document.getElementById('pf-desc').value.trim();
+
+      const links = [];
+      document.querySelectorAll('#pf-links-list .link-edit-row').forEach(row => {
+        const label = row.querySelector('.pf-link-label').value.trim();
+        const url = row.querySelector('.pf-link-url').value.trim();
+        if (url) links.push({ id: uid(), label, url });
+      });
+
+      const cadSelVal = document.getElementById('pf-cadence').value;
+      let cadenceDays = null;
+      if (cadSelVal === 'custom') {
+        const n = Number(document.getElementById('pf-cadence-custom').value.trim());
+        if (n > 0) cadenceDays = n;
+      } else if (cadSelVal) {
+        cadenceDays = Number(cadSelVal);
+      }
+
+      let finalPhotoId = draftContactPhotoId;
+      if (draftContactPhotoBuffer) {
+        const encBuf = await CryptoBox.encryptBytes(draftContactPhotoBuffer, password);
+        const newPhotoId = 'avatar-' + uid();
+        await LocalStore.setPhoto(newPhotoId, encBuf, false);
+        finalPhotoId = newPhotoId;
+      }
+
+      const now = new Date().toISOString();
+      let savedContact;
+      if (editingContactId) {
+        savedContact = data.contacts.find(x => x.id === editingContactId);
+        if (savedContact) {
+          if (savedContact.photoId && savedContact.photoId !== finalPhotoId) {
+            const oldPid = savedContact.photoId;
+            if (photoUrlCache.has(oldPid)) {
+              URL.revokeObjectURL(photoUrlCache.get(oldPid));
+              photoUrlCache.delete(oldPid);
+            }
+            LocalStore.deletePhoto(oldPid).catch(() => {});
+            if (OneDriveSync.isSignedIn() && navigator.onLine) {
+              OneDriveSync.deleteFile(`/photos/${oldPid}.enc`).catch(() => {});
+            }
+          }
+          savedContact.firstName = firstName;
+          savedContact.lastName = lastName;
+          savedContact.photoId = finalPhotoId;
+          savedContact.birthdayDay = (bDay && bMonth) ? bDay : null;
+          savedContact.birthdayMonth = (bDay && bMonth) ? bMonth : null;
+          savedContact.birthdayYear = (bDay && bMonth) ? bYear : null;
+          savedContact.howWeMet = howWeMet;
+          savedContact.profession = profession;
+          savedContact.company = company;
+          savedContact.interests = interests;
+          savedContact.description = description;
+          savedContact.links = links;
+          savedContact.tagIds = Array.from(draftContactTagIds);
+          savedContact.cadenceDays = cadenceDays;
+          savedContact.updatedAt = now;
+        }
+      } else {
+        savedContact = {
+          id: uid(),
+          firstName,
+          lastName,
+          photoId: finalPhotoId,
+          birthdayDay: (bDay && bMonth) ? bDay : null,
+          birthdayMonth: (bDay && bMonth) ? bMonth : null,
+          birthdayYear: (bDay && bMonth) ? bYear : null,
+          howWeMet,
+          profession,
+          company,
+          interests,
+          description,
+          links,
+          tagIds: Array.from(draftContactTagIds),
+          cadenceDays,
+          lastContactDate: null,
+          interactions: [],
+          createdAt: now,
+          deleted: false,
+          updatedAt: now
+        };
+        data.contacts.push(savedContact);
+      }
+
+      syncBirthdayTasksOn(data);
+      markEdited();
+      closePersonModal();
+      updatePeopleTabBadge();
+      if (savedContact) selectedContactId = savedContact.id;
+      renderPeopleView();
+      persistLocal();
+      toast('Zapisano kontakt');
+    });
   }
 
   function switchView(view) {
@@ -2401,15 +4053,19 @@
 
   function renderCurrentView() {
     if (!data) return;
+    updatePeopleTabBadge();
     if (activeView === 'day') renderDay();
+    else if (activeView === 'people') renderPeopleView();
     else if (activeView === 'dict') renderDictionary();
     else if (activeView === 'summary') renderSummary();
   }
 
-  function openLightbox(photoId, url, caption) {
+  function openLightbox(photoId, url, caption, readOnly = false) {
     activeLightboxPhotoId = photoId;
+    activeLightboxReadOnly = readOnly;
     document.getElementById('lightbox-img').src = url;
     document.getElementById('lightbox-caption').textContent = caption;
+    document.getElementById('lightbox-delete').classList.toggle('hidden', readOnly);
     document.getElementById('photo-modal').classList.remove('hidden');
   }
 
@@ -2476,6 +4132,12 @@
     const localEnc = await LocalStore.getKV('db_enc');
     if (localEnc) {
       data = await CryptoBox.decryptJSON(localEnc, pw);
+      ensureCollections(data);
+      const bdayChanged = syncBirthdayTasksOn(data);
+      if (bdayChanged) {
+        const enc = await CryptoBox.encryptJSON(data, pw);
+        await LocalStore.setKV('db_enc', enc);
+      }
     } else {
       data = LocalStore.createEmptyData();
       const enc = await CryptoBox.encryptJSON(data, pw);
@@ -2486,6 +4148,7 @@
     else localStorage.removeItem('dz27_pw');
 
     document.getElementById('lock-screen').classList.add('hidden');
+    updatePeopleTabBadge();
     renderCurrentView();
 
     if (OneDriveSync.isConfigured() && OneDriveSync.isSignedIn() && navigator.onLine) {
@@ -2587,10 +4250,14 @@
       document.getElementById('photo-modal').classList.add('hidden');
     };
     document.getElementById('lightbox-delete').onclick = async () => {
-      if (!data || !activeLightboxPhotoId || !confirm('Usunąć to zdjęcie?')) return;
+      if (!data || !activeLightboxPhotoId || activeLightboxReadOnly || !confirm('Usunąć to zdjęcie?')) return;
       const day = ensureDay(currentDate);
       const p = (day.photos || []).find(x => x.id === activeLightboxPhotoId);
       if (p) p.deleted = true;
+      if (photoUrlCache.has(activeLightboxPhotoId)) {
+        URL.revokeObjectURL(photoUrlCache.get(activeLightboxPhotoId));
+        photoUrlCache.delete(activeLightboxPhotoId);
+      }
       await LocalStore.deletePhoto(activeLightboxPhotoId);
       if (OneDriveSync.isSignedIn() && navigator.onLine) {
         OneDriveSync.deleteFile(`/photos/${activeLightboxPhotoId}.enc`).catch(() => {});
@@ -2604,13 +4271,21 @@
       e.preventDefault();
       if (!data) return;
       const inp = document.getElementById('new-task-input');
+      const sel = document.getElementById('new-task-contact');
       const title = inp.value.trim();
       if (!title) return;
       data.tasks.push({
-        id: uid(), title, assignedDate: currentDate, completedDate: null, deleted: false,
+        id: uid(),
+        title,
+        assignedDate: currentDate,
+        completedDate: null,
+        deleted: false,
+        contactId: sel && sel.value ? sel.value : null,
+        autoType: null,
         updatedAt: new Date().toISOString()
       });
       inp.value = '';
+      if (sel) sel.value = '';
       markEdited();
       renderDay();
       persistLocal();
@@ -2724,6 +4399,7 @@
     });
 
     document.getElementById('lock-now-btn').onclick = () => {
+      clearPhotoCache();
       password = null;
       data = null;
       localStorage.removeItem('dz27_pw');
@@ -2758,6 +4434,8 @@
       try {
         const imported = await CryptoBox.decryptJSON(await file.arrayBuffer(), password);
         data = LocalStore.mergeDatabases(data, imported, {}, {});
+        ensureCollections(data);
+        syncBirthdayTasksOn(data);
         await persistLocal();
         renderCurrentView();
         toast('Zaimportowano i scalono kopię');
@@ -2767,6 +4445,7 @@
       e.target.value = '';
     });
 
+    bindCrmEvents();
     window.addEventListener('online', () => syncWithOneDrive(false));
     window.addEventListener('offline', () => setSyncPill('offline', 'Offline'));
     document.addEventListener('visibilitychange', () => {
