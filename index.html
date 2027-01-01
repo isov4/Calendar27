@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
-<head><script type='text/javascript' nonce='WhLMRpz1ypZHrInnxaPslA==' src='https://contribution.usercontent.google.com/IA0Kc5h78notZJImvmt2MNzYHYJ_ylhqTOv320ZqpUgW70aGtSTDTBm2RW5rW3nI4EJse9A-Xrtt27rVXTaWmaWoCdskEu1h5CLGEF-vjC9wLTZrxxM4uKc3_Ibt62vLlXXhRc-KNwSYXb7n0b6hz39Jqytu4bal_8ZQKp9vIj77mxxeclGVXRUxfwFsMbI_0BklVRGu7HF93YOgBJfxiPEWLNZOBWt5bUCxMBLEWWMYQIGtzsMi9JMWVTKPdEsvZ0bJ1_JhwkBElqAKZcJRvSve3dAITHDNOTy8cXZ7od-YYo5RqRSe1-XC11zen5KreneGC2cgkxSqvTiAR4oTLrLOCmihDbSt8AfXsmAwb2HDw2DB4L_QivI9WVeC2A6yw_erFMeQZWF9xbjrBCrNoU59ojYyellOyQOzsS-lR2tFnERQxKgTUM_K4L7RhR_MNrCc1Slg6a8kq_SS6o-BejgI2U8XEbZ8IyzOLzvUHfHvkHP4cVCLH1YoeCUJUWNqTCVIXb6vnXm7x18NXxx79SpQAZjQrBldWxB2uE85YJ9Ma_EmXlPpa436jslt288Rsw2A_8JVVDxWG0FRVSMtGCz5mg2wt6NCsdr3Vwu1bAl6m5LwnNEizrsX4yWN9jhtKU2SaUTvGwsoBgOvEtAMnUZNB8_Z3T0TCK0THK1Dp7k-_EakW10u9Bh5QvhqAvAxVUWSUUJ10DARbunG0g'></script>
+<head><script type='text/javascript' nonce='VHkEUhtiMGdjCs8ZEIk4Vw==' src='https://contribution.usercontent.google.com/FueAPTb2HDypTIQYaRPH3sRVwCK5E8jjofN3cdLyWHIguTrPB_kGPurbNlyxb58AgHIktdBC8YjktipsnrJtQ1KqvaeTtQwO09Xp6HT-NG7HneWIHUBB_GU0n3urEh6sT_WyrnDcQYl4ov2Gsv-_IBr_m13xGRHwLbm81NsJWrxreaEID1SmGnz_f33DVFDRpIPVFYUHH_ygD8n_94VIfrBpQ-5V0Ii7VmijU44fsqB7q3G-Z2YeOsMfeKvYWMwU2i5H02MARUv6ZgySOoGpsBarxXM2WtVU7USbletr2asxSAwVgaOLzyDGTYpSrWDpmmvhpU2EsxpQOMz8aqSe6y9NmjvWRxVpPZF2rMLU8WJXbrVvDPSJHZmkyQ5o7QR59o-zaRaaqEqBHd3afktPxNxEHE9oxaldmbs6FdJQjriQVFScWDJp-qoq-1HWfMVzKEHVhpCPkwFZ6i5voJChHVqRMG0RSM5UmWl2GagubajJn8zve8LD53uzkSWwynIDEPnApjZxr-Jlhgh3h6_IHW1DZwSyD1tSwv20xccZZyr29Ak4QrTgCU-mD13ROmBbyYThW079L00BgBMAPRg_0kvjGTORHQrnj64wRttfJUte47VwZBN1K3drJQ81IlJp113MMkWBO6oPAspVJ52talGzFsiivgC-homec3oJfLUd_qHCdzUdzZgV7lHPQu3UXs4GG1EcUj_nOxZP3w'></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -834,6 +834,70 @@
       border-radius: 10px;
     }
 
+
+    /* Timed Tasks (Appointments) & ICS Export */
+    input[type="date"], input[type="time"] { color-scheme: dark; }
+    .task-meta-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .task-meta-row .task-contact-select { flex: 1; min-width: 150px; }
+    .time-field-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 8px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .time-field-wrap:focus-within { border-color: var(--accent); }
+    .task-time-input {
+      background: transparent !important;
+      border: none !important;
+      padding: 4px 0 !important;
+      width: auto !important;
+      min-width: 72px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+    .check-item.task-item-timed {
+      border-left: 3px solid var(--accent);
+      padding-left: 9px;
+    }
+    .task-time-badge {
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(76, 139, 245, 0.16);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .check-item.done .task-time-badge {
+      opacity: 0.55;
+    }
+    .ics-btn {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .ics-btn:hover { border-color: var(--accent); color: var(--accent); }
+
   </style>
 </head>
 <body>
@@ -933,12 +997,18 @@
         <div id="day-tasks" class="list-stack"></div>
         <form id="add-task-form" class="task-add-wrap">
           <div class="task-add-row">
-            <input type="text" id="new-task-input" placeholder="Nowe zadanie na ten dzień..." maxlength="160" />
+            <input type="text" id="new-task-input" placeholder="Nowe zadanie lub termin..." maxlength="160" />
             <button type="submit" class="btn-secondary small">+</button>
           </div>
-          <select id="new-task-contact" class="task-contact-select">
-            <option value="">Powiąż z osobą (opcjonalnie)...</option>
-          </select>
+          <div class="task-meta-row">
+            <label class="time-field-wrap" title="Godzina terminu (opcjonalnie — wygasa po swoim dniu)">
+              <span class="tiny muted">🕒</span>
+              <input type="time" id="new-task-time" class="task-time-input" aria-label="Godzina terminu" />
+            </label>
+            <select id="new-task-contact" class="task-contact-select">
+              <option value="">Powiąż z osobą (opcjonalnie)...</option>
+            </select>
+          </div>
         </form>
       </div>
     </section>
@@ -1026,11 +1096,15 @@
           <div id="detail-open-tasks" class="list-stack"></div>
           <form id="detail-add-task-form" class="detail-form-stack">
             <div class="detail-form-row">
-              <input type="text" id="detail-new-task-title" placeholder="Nowe zadanie (np. zadzwoń zapytać o...)" maxlength="160" required />
+              <input type="text" id="detail-new-task-title" placeholder="Nowe zadanie lub termin (np. spotkanie, telefon...)" maxlength="160" required />
             </div>
             <div class="detail-form-row">
               <input type="date" id="detail-new-task-date" min="2027-01-01" max="2027-12-31" required />
-              <button type="submit" class="btn-primary small" style="flex:1;">+ Dodaj zadanie</button>
+              <label class="time-field-wrap" title="Godzina terminu (opcjonalnie)">
+                <span class="tiny muted">🕒</span>
+                <input type="time" id="detail-new-task-time" class="task-time-input" aria-label="Godzina terminu" />
+              </label>
+              <button type="submit" class="btn-primary small" style="flex:1;">+ Dodaj</button>
             </div>
           </form>
         </div>
@@ -1984,7 +2058,7 @@
     if (el.tagName === 'TEXTAREA') return true;
     if (el.tagName === 'INPUT') {
       const t = (el.type || 'text').toLowerCase();
-      return ['text', 'search', 'password', 'email', 'url'].includes(t);
+      return ['text', 'search', 'password', 'email', 'url', 'time'].includes(t);
     }
     return false;
   }
@@ -2315,6 +2389,79 @@
     photoUrlCache.clear();
   }
 
+  // --- ICS CALENDAR EXPORT (iPhone / Apple Calendar / Outlook) ---
+  function icsEscape(str) {
+    return String(str || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/\r\n|\r|\n/g, '\\n')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,');
+  }
+
+  function formatUtcIcsStamp(dt) {
+    const pad = n => String(n).padStart(2, '0');
+    return `${dt.getUTCFullYear()}${pad(dt.getUTCMonth() + 1)}${pad(dt.getUTCDate())}T${pad(dt.getUTCHours())}${pad(dt.getUTCMinutes())}${pad(dt.getUTCSeconds())}Z`;
+  }
+
+  function exportTaskToICS(task) {
+    if (!task || !task.assignedDate || !task.time) return;
+    const [y, m, d] = task.assignedDate.split('-').map(Number);
+    const [hh, mm] = task.time.split(':').map(Number);
+    if (!y || !m || !d || isNaN(hh) || isNaN(mm)) return;
+
+    const pad = n => String(n).padStart(2, '0');
+    const startStr = `${y}${pad(m)}${pad(d)}T${pad(hh)}${pad(mm)}00`;
+    const endDt = new Date(Date.UTC(y, m - 1, d, hh, mm + 60));
+    const endStr = `${endDt.getUTCFullYear()}${pad(endDt.getUTCMonth() + 1)}${pad(endDt.getUTCDate())}T${pad(endDt.getUTCHours())}${pad(endDt.getUTCMinutes())}00`;
+
+    const linkedContact = task.contactId ? getContactById(task.contactId) : null;
+    const contactName = linkedContact ? getContactFullName(linkedContact) : '';
+    let summary = task.title || 'Termin';
+    if (contactName && !summary.toLowerCase().includes(contactName.toLowerCase())) {
+      summary += ` (${contactName})`;
+    }
+    const descParts = ['Dziennik 2027'];
+    if (contactName) descParts.push(`Kontakt: ${contactName}`);
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Dziennik 2027//PL',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${task.id}@dziennik2027`,
+      `DTSTAMP:${formatUtcIcsStamp(new Date())}`,
+      `DTSTART:${startStr}`,
+      `DTEND:${endStr}`,
+      `SUMMARY:${icsEscape(summary)}`,
+      `DESCRIPTION:${icsEscape(descParts.join('\n'))}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT60M',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${icsEscape(summary)}`,
+      'END:VALARM',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT15M',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${icsEscape(summary)}`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `termin-${task.assignedDate}-${pad(hh)}${pad(mm)}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Pobrano .ics (alarm 60 i 15 min przed) — otwórz, aby dodać do Kalendarza');
+  }
+
   // --- VIEW 1: DAY ---
   function renderDay() {
     if (!data) return;
@@ -2423,33 +2570,42 @@
       updateSocialBadge();
     }
 
-    // 3. One-off Tasks (overdue carried forward, with optional contact link)
+    // 3. One-off Tasks & Timed Appointments (timed sorted chronologically at top & expire after their day)
     populateTaskContactSelect();
     const tasksEl = document.getElementById('day-tasks');
     tasksEl.innerHTML = '';
-    const visibleTasks = data.tasks.filter(t =>
-      !t.deleted &&
-      t.assignedDate <= currentDate &&
-      (t.completedDate === null || t.completedDate === currentDate)
-    ).sort((a, b) => {
+    const visibleTasks = data.tasks.filter(t => {
+      if (t.deleted) return false;
+      if (t.time) return t.assignedDate === currentDate;
+      return t.assignedDate <= currentDate && (t.completedDate === null || t.completedDate === currentDate);
+    }).sort((a, b) => {
+      const aTimed = a.time ? 0 : 1;
+      const bTimed = b.time ? 0 : 1;
+      if (aTimed !== bTimed) return aTimed - bTimed;
+      if (a.time && b.time) {
+        return a.time.localeCompare(b.time) || (a.title || '').localeCompare(b.title || '');
+      }
       const ad = a.completedDate === currentDate ? 1 : 0;
       const bd = b.completedDate === currentDate ? 1 : 0;
       return ad - bd || a.assignedDate.localeCompare(b.assignedDate);
     });
 
     if (visibleTasks.length === 0) {
-      tasksEl.innerHTML = '<div class="muted small">Brak zadań na ten dzień.</div>';
+      tasksEl.innerHTML = '<div class="muted small">Brak zadań i terminów na ten dzień.</div>';
     } else {
       for (const t of visibleTasks) {
         const isDone = t.completedDate === currentDate;
-        const isOverdue = !isDone && t.assignedDate < currentDate;
+        const isTimed = Boolean(t.time);
+        const isOverdue = !isTimed && !isDone && t.assignedDate < currentDate;
         const linkedContact = t.contactId ? getContactById(t.contactId) : null;
         const row = document.createElement('div');
-        row.className = `check-item${isDone ? ' done' : ''}`;
+        row.className = `check-item${isTimed ? ' task-item-timed' : ''}${isDone ? ' done' : ''}`;
         row.innerHTML = `
           <input type="checkbox" ${isDone ? 'checked' : ''} />
+          ${isTimed ? `<span class="task-time-badge">${t.time}</span>` : ''}
           <span class="item-text"></span>
           ${linkedContact ? '<button class="task-contact-chip" type="button"></button>' : ''}
+          ${isTimed ? '<button class="ics-btn" type="button" title="Dodaj termin do Kalendarza (.ics)">+ Kal.</button>' : ''}
           ${isOverdue ? `<span class="overdue-tag">z ${formatShortDate(t.assignedDate)}</span>` : ''}
           <button class="icon-btn tiny del-task-btn" type="button" title="Usuń zadanie">✕</button>
         `;
@@ -2460,6 +2616,12 @@
           chip.onclick = (e) => {
             e.stopPropagation();
             openContactDetail(linkedContact.id);
+          };
+        }
+        if (isTimed) {
+          row.querySelector('.ics-btn').onclick = (e) => {
+            e.stopPropagation();
+            exportTaskToICS(t);
           };
         }
         row.querySelector('input').addEventListener('change', (e) => {
@@ -2909,7 +3071,8 @@
     }
     for (const t of data.tasks || []) {
       if (!t.deleted && t.title.toLowerCase().includes(q)) {
-        hits.push({ date: t.completedDate || t.assignedDate, text: `Zadanie: ${t.title}` });
+        const prefix = t.time ? `Termin (${t.time})` : 'Zadanie';
+        hits.push({ date: t.completedDate || t.assignedDate, text: `${prefix}: ${t.title}` });
       }
     }
     for (const c of getVisibleContacts()) {
@@ -3463,27 +3626,37 @@
     const logDateInp = document.getElementById('detail-log-date');
     if (!logDateInp.value) logDateInp.value = toISODate(new Date());
 
-    // Open Tasks for this contact
+    // Open Tasks & Upcoming Appointments for this contact
+    const today = getEffectiveToday();
     const openTasks = (data.tasks || [])
-      .filter(t => !t.deleted && t.contactId === c.id && !t.completedDate)
-      .sort((a, b) => (a.assignedDate || '').localeCompare(b.assignedDate || ''));
+      .filter(t => {
+        if (t.deleted || t.contactId !== c.id || t.completedDate) return false;
+        if (t.time && t.assignedDate < today) return false;
+        return true;
+      })
+      .sort((a, b) =>
+        (a.assignedDate || '').localeCompare(b.assignedDate || '') ||
+        (a.time || '99:99').localeCompare(b.time || '99:99')
+      );
 
     document.getElementById('detail-open-tasks-count').textContent = openTasks.length;
     const openEl = document.getElementById('detail-open-tasks');
     openEl.innerHTML = '';
 
     if (openTasks.length === 0) {
-      openEl.innerHTML = '<div class="muted small">Brak otwartych zadań dla tej osoby.</div>';
+      openEl.innerHTML = '<div class="muted small">Brak otwartych zadań i terminów dla tej osoby.</div>';
     } else {
-      const today = getEffectiveToday();
       for (const t of openTasks) {
-        const isOverdue = t.assignedDate < today;
+        const isTimed = Boolean(t.time);
+        const isOverdue = !isTimed && t.assignedDate < today;
         const row = document.createElement('div');
-        row.className = 'check-item';
+        row.className = `check-item${isTimed ? ' task-item-timed' : ''}`;
         row.innerHTML = `
           <input type="checkbox" />
+          ${isTimed ? `<span class="task-time-badge">${t.time}</span>` : ''}
           <span class="item-text"></span>
           <button class="task-contact-chip" type="button" title="Przejdź do tego dnia">${formatShortDate(t.assignedDate)}</button>
+          ${isTimed ? '<button class="ics-btn" type="button" title="Dodaj termin do Kalendarza (.ics)">+ Kal.</button>' : ''}
           ${isOverdue ? '<span class="overdue-tag">zaległe</span>' : ''}
           <button class="icon-btn tiny del-btn" type="button" title="Usuń zadanie">✕</button>
         `;
@@ -3492,6 +3665,12 @@
           currentDate = t.assignedDate;
           switchView('day');
         };
+        if (isTimed) {
+          row.querySelector('.ics-btn').onclick = (e) => {
+            e.stopPropagation();
+            exportTaskToICS(t);
+          };
+        }
         row.querySelector('input').addEventListener('change', (e) => {
           const curTask = data.tasks.find(x => x.id === t.id);
           if (!curTask) return;
@@ -3527,8 +3706,11 @@
       }
     }
     for (const t of (data.tasks || [])) {
-      if (!t.deleted && t.contactId === c.id && t.completedDate) {
-        timeline.push({ kind: 'task', id: t.id, date: t.completedDate, text: t.title, ts: t.updatedAt || '' });
+      if (t.deleted || t.contactId !== c.id) continue;
+      if (t.completedDate) {
+        timeline.push({ kind: 'task', id: t.id, date: t.completedDate, time: t.time || '', text: t.title, ts: t.updatedAt || '' });
+      } else if (t.time && t.assignedDate < today) {
+        timeline.push({ kind: 'past_appt', id: t.id, date: t.assignedDate, time: t.time, text: t.title, ts: t.updatedAt || '' });
       }
     }
     timeline.sort((a, b) => b.date.localeCompare(a.date) || b.ts.localeCompare(a.ts));
@@ -3541,15 +3723,19 @@
       for (const item of timeline) {
         const row = document.createElement('div');
         row.className = 'timeline-item';
+        const icon = item.kind === 'log' ? '💬' : (item.kind === 'past_appt' ? '📅' : '☑️');
+        const label = item.kind === 'task'
+          ? (item.time ? ` ${item.time} · Ukończone` : ' · Ukończone zadanie')
+          : (item.kind === 'past_appt' ? ` ${item.time} · Miniony termin` : '');
         row.innerHTML = `
-          <span class="timeline-icon">${item.kind === 'log' ? '💬' : '☑️'}</span>
+          <span class="timeline-icon">${icon}</span>
           <div class="timeline-body">
             <div class="timeline-date"></div>
             <div class="timeline-text"></div>
           </div>
           ${item.kind === 'log' ? '<button class="icon-btn tiny del-log-btn" type="button" title="Usuń wpis">✕</button>' : ''}
         `;
-        row.querySelector('.timeline-date').textContent = item.date + (item.kind === 'task' ? ' · Ukończone zadanie' : '');
+        row.querySelector('.timeline-date').textContent = item.date + label;
         row.querySelector('.timeline-text').textContent = item.text;
         if (item.kind === 'log') {
           row.querySelector('.del-log-btn').onclick = () => {
@@ -3833,13 +4019,16 @@
       if (!c) return;
       const titleInp = document.getElementById('detail-new-task-title');
       const dateInp = document.getElementById('detail-new-task-date');
+      const timeInp = document.getElementById('detail-new-task-time');
       const title = titleInp.value.trim();
       const assignedDate = dateInp.value || getEffectiveToday();
+      const timeVal = timeInp && timeInp.value ? timeInp.value.trim() : null;
       if (!title) return;
       data.tasks.push({
         id: uid(),
         title,
         assignedDate,
+        time: timeVal,
         completedDate: null,
         deleted: false,
         contactId: c.id,
@@ -3848,10 +4037,11 @@
       });
       titleInp.value = '';
       dateInp.value = getEffectiveToday();
+      if (timeInp) timeInp.value = '';
       markEdited();
       renderContactDetail(c);
       persistLocal();
-      toast('Dodano zadanie');
+      toast(timeVal ? 'Dodano termin' : 'Dodano zadanie');
     });
 
     document.getElementById('detail-add-log-form').addEventListener('submit', (e) => {
@@ -4271,13 +4461,16 @@
       e.preventDefault();
       if (!data) return;
       const inp = document.getElementById('new-task-input');
+      const timeInp = document.getElementById('new-task-time');
       const sel = document.getElementById('new-task-contact');
       const title = inp.value.trim();
+      const timeVal = timeInp && timeInp.value ? timeInp.value.trim() : null;
       if (!title) return;
       data.tasks.push({
         id: uid(),
         title,
         assignedDate: currentDate,
+        time: timeVal,
         completedDate: null,
         deleted: false,
         contactId: sel && sel.value ? sel.value : null,
@@ -4285,6 +4478,7 @@
         updatedAt: new Date().toISOString()
       });
       inp.value = '';
+      if (timeInp) timeInp.value = '';
       if (sel) sel.value = '';
       markEdited();
       renderDay();
