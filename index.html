@@ -21,7 +21,8 @@
       --muted: #8f9bb3;
       --accent: #4c8bf5;
       --green: #34c759;
-      --amber: #f5a623;
+      --amber: #ff9f0a;
+      --amber-dim: rgba(255, 159, 10, 0.16);
       --red: #ff453a;
       --radius: 14px;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -118,6 +119,9 @@
       padding: 14px;
       margin-bottom: 12px;
     }
+    .card.social-card {
+      border-color: rgba(255, 159, 10, 0.35);
+    }
 
     .card-header {
       display: flex;
@@ -138,6 +142,10 @@
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
+    }
+    .badge.social-badge {
+      background: var(--amber-dim);
+      color: var(--amber);
     }
 
     /* Date nav */
@@ -196,6 +204,17 @@
       min-height: 140px;
       line-height: 1.55;
     }
+    textarea.social-comment {
+      min-height: 54px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background: var(--bg);
+      border-color: rgba(255, 159, 10, 0.25);
+      margin-top: 8px;
+    }
+    textarea.social-comment:focus {
+      border-color: var(--amber);
+    }
 
     button, .file-btn {
       font: inherit;
@@ -211,10 +230,11 @@
     button:active, .file-btn:active { opacity: 0.75; }
 
     .btn-primary { background: var(--accent); color: #fff; font-weight: 600; padding: 10px 14px; }
+    .btn-amber { background: var(--amber); color: #161108; font-weight: 700; padding: 8px 12px; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; font-weight: 500; }
     .btn-ghost { background: transparent; color: var(--muted); padding: 6px 10px; }
     .btn-danger { background: rgba(255, 69, 58, 0.18); color: var(--red); padding: 6px 10px; font-weight: 600; }
-    .btn-primary.small, .btn-secondary.small, .btn-ghost.small, .btn-danger.small { padding: 7px 11px; font-size: 13px; }
+    .btn-primary.small, .btn-amber.small, .btn-secondary.small, .btn-ghost.small, .btn-danger.small { padding: 7px 11px; font-size: 13px; }
 
     .inline-form { display: flex; gap: 8px; margin-top: 8px; }
     .inline-form input { flex: 1; min-width: 0; }
@@ -242,15 +262,51 @@
     }
     .check-item .item-text { flex: 1; word-break: break-word; }
     .check-item.done .item-text { text-decoration: line-through; color: var(--muted); }
+
+    /* Social items on Day view */
+    .social-item {
+      padding: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 159, 10, 0.2);
+      border-radius: 10px;
+    }
+    .social-item-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .social-item-head input[type="checkbox"] {
+      width: 20px; height: 20px;
+      accent-color: var(--amber);
+      margin: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .social-item-head .item-text { flex: 1; font-weight: 500; word-break: break-word; }
+    .social-item.done .item-text { color: var(--amber); }
+
     .overdue-tag {
       font-size: 11px;
       color: var(--amber);
-      background: rgba(245, 166, 35, 0.14);
+      background: var(--amber-dim);
       padding: 2px 6px;
       border-radius: 6px;
       white-space: nowrap;
     }
-    .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .social-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--amber);
+      background: var(--amber-dim);
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .item-actions { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
 
     /* Photos */
     .photo-grid {
@@ -273,15 +329,45 @@
       height: 100%; font-size: 11px; color: var(--muted);
     }
 
-    /* Dictionary */
+    /* Dictionary & Drag-and-drop */
     .dict-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
       padding: 10px;
       background: var(--surface-2);
+      border: 1px solid transparent;
       border-radius: 10px;
+      transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+    }
+    .dict-item.dragging {
+      background: #2b3344;
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      opacity: 0.92;
+      position: relative;
+      z-index: 10;
+    }
+    .drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 36px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      flex-shrink: 0;
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+      color: var(--accent);
+      background: rgba(76, 139, 245, 0.14);
     }
     .dict-info { flex: 1; min-width: 0; }
     .dict-name { font-weight: 500; word-break: break-word; }
@@ -290,21 +376,25 @@
     /* Summary KPIs */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
-    @media (max-width: 440px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
     }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 8px;
+      padding: 12px 6px;
       text-align: center;
     }
-    .kpi-value { font-size: 20px; font-weight: 700; color: var(--text); }
+    .kpi-card.social-kpi {
+      border-color: rgba(255, 159, 10, 0.4);
+    }
+    .kpi-card.social-kpi .kpi-value { color: var(--amber); }
+    .kpi-value { font-size: 19px; font-weight: 700; color: var(--text); }
     .kpi-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     /* Calendar Heatmap */
@@ -340,6 +430,24 @@
       position: absolute; bottom: 4px;
     }
     .cal-cell.l3 .entry-dot { background: #081c0d; }
+    .cal-cell .social-cal-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #161108;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+    }
 
     .cal-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
     .leg-box { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
@@ -348,12 +456,19 @@
     .leg-box.l2 { background: rgba(52, 199, 89, 0.42); }
     .leg-box.l3 { background: rgba(52, 199, 89, 0.78); }
     .leg-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 4px; vertical-align: middle; }
+    .leg-social {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 13px; height: 13px; border-radius: 999px;
+      background: var(--amber); color: #161108;
+      font-size: 9px; font-weight: 800; margin-right: 4px; vertical-align: middle;
+    }
 
     /* Habit stats */
     .stat-row { padding: 10px; background: var(--surface-2); border-radius: 10px; }
     .stat-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; gap: 8px; }
     .progress-track { height: 7px; background: var(--bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--green); border-radius: 999px; }
+    .progress-fill.social-fill { background: var(--amber); }
 
     /* Search */
     .search-results { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
@@ -442,8 +557,9 @@
     .lock-card { text-align: center; }
     .lock-icon { font-size: 34px; margin-bottom: 6px; }
     .lock-card input[type="password"] { margin-bottom: 10px; }
-    .checkbox-row { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; cursor: pointer; text-align: left; }
-    .checkbox-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; cursor: pointer; text-align: left; }
+    .checkbox-row input { width: 17px; height: 17px; accent-color: var(--accent); flex-shrink: 0; }
+    .checkbox-row.social-toggle input { accent-color: var(--amber); }
     .error-text { color: var(--red); font-size: 13px; margin-bottom: 10px; }
 
     /* Lightbox */
@@ -542,12 +658,21 @@
         <div id="photo-grid" class="photo-grid"></div>
       </div>
 
-      <!-- Checklist Card -->
+      <!-- Regular Checklist Card -->
       <div class="card">
         <div class="card-header">
           <h3>Checklista <span id="checklist-progress" class="badge">0/0</span></h3>
         </div>
         <div id="day-checklist" class="list-stack"></div>
+      </div>
+
+      <!-- Social Actions Card (separated) -->
+      <div id="day-social-card" class="card social-card hidden">
+        <div class="card-header">
+          <h3>Akcje społeczne <span id="social-progress" class="badge social-badge">0/0</span></h3>
+          <span id="social-save-indicator" class="muted tiny"></span>
+        </div>
+        <div id="day-social-list" class="list-stack"></div>
       </div>
 
       <!-- One-off Tasks Card -->
@@ -569,23 +694,30 @@
         <div class="card-header">
           <h3>Nowy punkt checklisty</h3>
         </div>
-        <p class="muted small">Nowy punkt pojawi się od bieżącej daty (w 2027) w przód. Edycja nazwy aktualizuje się też wstecz.</p>
-        <form id="add-habit-form" class="inline-form">
-          <input type="text" id="new-habit-input" placeholder="np. Lekcja hiszpańskiego" maxlength="120" required />
-          <button type="submit" class="btn-primary small">Dodaj</button>
+        <p class="muted small">Nowy punkt pojawi się od bieżącej daty (w 2027) w przód. Edycja nazwy i kolejności aktualizuje się wszędzie.</p>
+        <form id="add-habit-form">
+          <div class="inline-form">
+            <input type="text" id="new-habit-input" placeholder="np. Lekcja hiszpańskiego" maxlength="120" required />
+            <button type="submit" class="btn-primary small">Dodaj</button>
+          </div>
+          <label class="checkbox-row small social-toggle">
+            <input type="checkbox" id="new-habit-social" />
+            <span>Akcja społeczna / z komentarzem (osobna sekcja, kolor i eksport CSV)</span>
+          </label>
         </form>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3>Aktywne nawyki</h3>
+          <h3>Aktywne punkty</h3>
+          <span class="muted tiny">Chwyć ≡ po lewej, aby sortować</span>
         </div>
         <div id="active-habits-list" class="list-stack"></div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3>Zamknięte nawyki</h3>
+          <h3>Zamknięte punkty</h3>
         </div>
         <div id="closed-habits-list" class="list-stack"></div>
       </div>
@@ -597,7 +729,7 @@
         <div class="card-header">
           <h3>Wyszukiwarka 2027</h3>
         </div>
-        <input type="search" id="search-input" placeholder="Szukaj w notatkach i zadaniach..." />
+        <input type="search" id="search-input" placeholder="Szukaj w notatkach, komentarzach i zadaniach..." />
         <div id="search-results" class="search-results"></div>
       </div>
 
@@ -613,6 +745,10 @@
         <div class="kpi-card">
           <div class="kpi-value" id="kpi-checklist-avg">0%</div>
           <div class="kpi-label">Checklista</div>
+        </div>
+        <div class="kpi-card social-kpi">
+          <div class="kpi-value" id="kpi-social-count">0</div>
+          <div class="kpi-label">Akcje społ.</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value" id="kpi-streak">0</div>
@@ -635,14 +771,23 @@
           <span><i class="leg-box l2"></i>50-99%</span>
           <span><i class="leg-box l3"></i>100%</span>
           <span><i class="leg-dot"></i>wpis</span>
+          <span><i class="leg-social">3</i>akcje społ.</span>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <h3>Realizacja celów</h3>
+          <h3>Realizacja checklisty</h3>
         </div>
         <div id="habit-stats-list" class="list-stack"></div>
+      </div>
+
+      <div class="card social-card">
+        <div class="card-header">
+          <h3>Akcje społeczne</h3>
+          <button id="export-social-csv-btn" class="btn-amber small" type="button">Eksport CSV (Excel)</button>
+        </div>
+        <div id="social-stats-list" class="list-stack"></div>
       </div>
     </section>
   </main>
@@ -663,6 +808,28 @@
     </button>
   </nav>
 
+  <!-- Edit Habit Modal -->
+  <div id="edit-habit-modal" class="overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edytuj punkt checklisty</h3>
+        <button id="close-edit-habit" class="icon-btn" type="button">✕</button>
+      </div>
+      <form id="edit-habit-form">
+        <label class="field-label">Nazwa (aktualizuje się też wstecz)</label>
+        <input type="text" id="edit-habit-name" maxlength="120" required />
+        <label class="checkbox-row small social-toggle">
+          <input type="checkbox" id="edit-habit-social" />
+          <span>Akcja społeczna / z komentarzem (osobna sekcja, kolor i CSV)</span>
+        </label>
+        <div class="btn-row" style="justify-content: flex-end;">
+          <button id="cancel-edit-habit" class="btn-ghost small" type="button">Anuluj</button>
+          <button type="submit" class="btn-primary small">Zapisz zmiany</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Settings Modal -->
   <div id="settings-modal" class="overlay hidden">
     <div class="modal-card">
@@ -672,7 +839,7 @@
       </div>
 
       <div class="settings-section">
-        <h4>Synchronizacja OneDrive (bez MSAL)</h4>
+        <h4>Synchronizacja OneDrive</h4>
         <label class="field-label">Azure Application (Client) ID</label>
         <input type="text" id="onedrive-client-id" placeholder="np. 21d83b1d-fde1-..." />
 
@@ -743,7 +910,7 @@
   'use strict';
 
   // =========================================================================
-  // 0. CLEANUP OLD SERVICE WORKER & STUCK MSAL KEYS (automatic, zero F12)
+  // 0. CLEANUP OLD SERVICE WORKER & STUCK MSAL KEYS
   // =========================================================================
   try {
     if ('serviceWorker' in navigator) {
@@ -904,34 +1071,40 @@
       return {
         version: 1,
         year: 2027,
-        habits: [],
-        tasks: [],
-        days: {},
+        habits: [], // { id, name, startDate, endDate, order, isSocial, deleted, updatedAt }
+        tasks: [],  // { id, title, assignedDate, completedDate, deleted, updatedAt }
+        days: {},   // '2027-MM-DD': { note, noteUpdatedAt, checks, checksUpdatedAt, habitComments, habitCommentsUpdatedAt, photos }
         updatedAt: new Date().toISOString()
       };
     }
 
-    // Never overwrite divergent offline note edits — append cleanly with ---
-    function mergeNotes(localNote, remoteNote, baseNote) {
-      const l = (localNote || '').trim();
-      const r = (remoteNote || '').trim();
-      const b = (baseNote || '').trim();
-      if (l === r) return localNote || '';
-      if (l === b) return remoteNote || '';
-      if (r === b) return localNote || '';
-      if (!l) return remoteNote || '';
-      if (!r) return localNote || '';
-      if (r.includes(l)) return remoteNote;
-      if (l.includes(r)) return localNote;
-      return `${remoteNote.trimEnd()}\n\n---\n${localNote.trimStart()}`;
+    // Never overwrite divergent offline text edits — append cleanly with ---
+    function mergeText(localText, remoteText, baseText) {
+      const l = (localText || '').trim();
+      const r = (remoteText || '').trim();
+      const b = (baseText || '').trim();
+      if (l === r) return localText || '';
+      if (l === b) return remoteText || '';
+      if (r === b) return localText || '';
+      if (!l) return remoteText || '';
+      if (!r) return localText || '';
+      if (r.includes(l)) return remoteText;
+      if (l.includes(r)) return localText;
+      return `${remoteText.trimEnd()}\n\n---\n${localText.trimStart()}`;
     }
 
-    function mergeById(localArr = [], remoteArr = []) {
+    function mergeById(localArr = [], remoteArr = [], stickyDelete = false) {
       const map = new Map();
-      for (const item of remoteArr) map.set(item.id, item);
+      for (const item of remoteArr) map.set(item.id, { ...item });
       for (const item of localArr) {
         const ex = map.get(item.id);
-        if (!ex || (item.updatedAt || '') > (ex.updatedAt || '')) map.set(item.id, item);
+        if (!ex) {
+          map.set(item.id, { ...item });
+        } else {
+          const winner = (item.updatedAt || '') > (ex.updatedAt || '') ? { ...ex, ...item } : { ...item, ...ex };
+          if (stickyDelete) winner.deleted = Boolean(ex.deleted || item.deleted);
+          map.set(item.id, winner);
+        }
       }
       return Array.from(map.values());
     }
@@ -946,10 +1119,24 @@
       return Array.from(map.values()).sort((a, b) => (a.addedAt || '').localeCompare(b.addedAt || ''));
     }
 
-    function mergeDatabases(localDb, remoteDb, baseNotesMap = {}) {
+    function purgeHabitHistory(db, habitIds) {
+      if (!habitIds || habitIds.size === 0) return;
+      for (const day of Object.values(db.days || {})) {
+        for (const hid of habitIds) {
+          if (day.checks) delete day.checks[hid];
+          if (day.checksUpdatedAt) delete day.checksUpdatedAt[hid];
+          if (day.habitComments) delete day.habitComments[hid];
+          if (day.habitCommentsUpdatedAt) delete day.habitCommentsUpdatedAt[hid];
+        }
+      }
+    }
+
+    function mergeDatabases(localDb, remoteDb, baseNotesMap = {}, baseCommentsMap = {}) {
       const merged = createEmptyData();
-      merged.habits = mergeById(localDb.habits, remoteDb.habits);
-      merged.tasks = mergeById(localDb.tasks, remoteDb.tasks);
+      merged.habits = mergeById(localDb.habits, remoteDb.habits, true);
+      merged.tasks = mergeById(localDb.tasks, remoteDb.tasks, true);
+
+      const deletedHabitIds = new Set(merged.habits.filter(h => h.deleted).map(h => h.id));
 
       const allDates = new Set([
         ...Object.keys(localDb.days || {}),
@@ -959,10 +1146,12 @@
       for (const date of allDates) {
         const ld = (localDb.days && localDb.days[date]) || {};
         const rd = (remoteDb.days && remoteDb.days[date]) || {};
+
         const checks = {};
         const checksUpdatedAt = {};
         const hids = new Set([...Object.keys(ld.checks || {}), ...Object.keys(rd.checks || {})]);
         for (const hid of hids) {
+          if (deletedHabitIds.has(hid)) continue;
           const lt = (ld.checksUpdatedAt && ld.checksUpdatedAt[hid]) || '';
           const rt = (rd.checksUpdatedAt && rd.checksUpdatedAt[hid]) || '';
           if (lt >= rt) {
@@ -973,21 +1162,50 @@
             checksUpdatedAt[hid] = rt;
           }
         }
+
+        const habitComments = {};
+        const habitCommentsUpdatedAt = {};
+        const chids = new Set([
+          ...Object.keys(ld.habitComments || {}),
+          ...Object.keys(rd.habitComments || {})
+        ]);
+        const baseDayComments = baseCommentsMap[date] || {};
+        for (const hid of chids) {
+          if (deletedHabitIds.has(hid)) continue;
+          const lc = (ld.habitComments && ld.habitComments[hid]) || '';
+          const rc = (rd.habitComments && rd.habitComments[hid]) || '';
+          const bc = baseDayComments[hid] || '';
+          const mc = mergeText(lc, rc, bc);
+          if (mc) {
+            habitComments[hid] = mc;
+            const lct = (ld.habitCommentsUpdatedAt && ld.habitCommentsUpdatedAt[hid]) || '';
+            const rct = (rd.habitCommentsUpdatedAt && rd.habitCommentsUpdatedAt[hid]) || '';
+            habitCommentsUpdatedAt[hid] = lct >= rct ? (lct || new Date().toISOString()) : rct;
+          }
+        }
+
         merged.days[date] = {
-          note: mergeNotes(ld.note, rd.note, baseNotesMap[date] || ''),
+          note: mergeText(ld.note, rd.note, baseNotesMap[date] || ''),
           noteUpdatedAt: (ld.noteUpdatedAt || '') >= (rd.noteUpdatedAt || '')
             ? (ld.noteUpdatedAt || new Date().toISOString())
             : (rd.noteUpdatedAt || new Date().toISOString()),
           checks,
           checksUpdatedAt,
+          habitComments,
+          habitCommentsUpdatedAt,
           photos: mergePhotos(ld.photos, rd.photos)
         };
       }
+
+      purgeHabitHistory(merged, deletedHabitIds);
       merged.updatedAt = new Date().toISOString();
       return merged;
     }
 
-    return { getKV, setKV, getPhoto, setPhoto, deletePhoto, getUnsyncedPhotos, createEmptyData, mergeDatabases };
+    return {
+      getKV, setKV, getPhoto, setPhoto, deletePhoto, getUnsyncedPhotos,
+      createEmptyData, mergeDatabases, purgeHabitHistory
+    };
   })();
 
   // =========================================================================
@@ -998,20 +1216,11 @@
     const GRAPH_BASE = 'https://graph.microsoft.com/v1.0/me/drive/special/approot:';
     let lastError = '';
 
-    function getClientId() {
-      return (localStorage.getItem('dz27_client_id') || '').trim();
-    }
-    function setClientId(id) {
-      localStorage.setItem('dz27_client_id', (id || '').trim());
-    }
-    function getTenant() {
-      return localStorage.getItem('dz27_tenant') || 'consumers';
-    }
-    function setTenant(t) {
-      localStorage.setItem('dz27_tenant', t === 'common' ? 'common' : 'consumers');
-    }
+    function getClientId() { return (localStorage.getItem('dz27_client_id') || '').trim(); }
+    function setClientId(id) { localStorage.setItem('dz27_client_id', (id || '').trim()); }
+    function getTenant() { return localStorage.getItem('dz27_tenant') || 'consumers'; }
+    function setTenant(t) { localStorage.setItem('dz27_tenant', t === 'common' ? 'common' : 'consumers'); }
     function getRedirectUri() {
-      // Always normalize /index.html -> / so PWA and browser use the exact same URI
       return window.location.origin + window.location.pathname.replace(/index\.html$/, '');
     }
     function getLastError() { return lastError; }
@@ -1025,9 +1234,7 @@
       if (!tok) localStorage.removeItem('dz27_tokens');
       else localStorage.setItem('dz27_tokens', JSON.stringify(tok));
     }
-    function getAccountEmail() {
-      return localStorage.getItem('dz27_email') || '';
-    }
+    function getAccountEmail() { return localStorage.getItem('dz27_email') || ''; }
     function isConfigured() { return Boolean(getClientId()); }
     function isSignedIn() {
       const t = getTokens();
@@ -1055,7 +1262,6 @@
       const tenant = getTenant();
       const redirectUri = getRedirectUri();
       const { verifier, challenge, state } = await createPkce();
-
       localStorage.setItem('dz27_pkce', JSON.stringify({ verifier, state, redirectUri, tenant }));
 
       const params = new URLSearchParams({
@@ -1088,8 +1294,6 @@
       const state = searchParams.get('state') || hashParams.get('state');
 
       if (!code && !error) return { handled: false };
-
-      // Clean URL immediately
       try { window.history.replaceState({}, document.title, getRedirectUri()); } catch {}
 
       if (error) {
@@ -1113,9 +1317,8 @@
         return { handled: true, error: msg };
       }
 
-      const clientId = getClientId();
       const body = new URLSearchParams({
-        client_id: clientId,
+        client_id: getClientId(),
         grant_type: 'authorization_code',
         code,
         redirect_uri: pkce.redirectUri,
@@ -1143,7 +1346,6 @@
         });
         setLastError('');
 
-        // Fetch user email
         try {
           const meRes = await fetch('https://graph.microsoft.com/v1.0/me', {
             headers: { Authorization: `Bearer ${json.access_token}` }
@@ -1169,7 +1371,6 @@
         return tok.access_token;
       }
       if (!tok.refresh_token) return null;
-
       try {
         const body = new URLSearchParams({
           client_id: getClientId(),
@@ -1263,6 +1464,7 @@
   let isSyncing = false;
   let objectUrls = [];
   let activeLightboxPhotoId = null;
+  let editingHabitId = null;
 
   function toISODate(d) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1308,15 +1510,46 @@
 
   function ensureDay(date) {
     if (!data.days[date]) {
-      data.days[date] = { note: '', noteUpdatedAt: '', checks: {}, checksUpdatedAt: {}, photos: [] };
+      data.days[date] = {
+        note: '',
+        noteUpdatedAt: '',
+        checks: {},
+        checksUpdatedAt: {},
+        habitComments: {},
+        habitCommentsUpdatedAt: {},
+        photos: []
+      };
+    } else {
+      if (!data.days[date].checks) data.days[date].checks = {};
+      if (!data.days[date].checksUpdatedAt) data.days[date].checksUpdatedAt = {};
+      if (!data.days[date].habitComments) data.days[date].habitComments = {};
+      if (!data.days[date].habitCommentsUpdatedAt) data.days[date].habitCommentsUpdatedAt = {};
+      if (!data.days[date].photos) data.days[date].photos = [];
     }
     return data.days[date];
   }
 
-  function getActiveHabitsForDate(date) {
-    return data.habits
-      .filter(h => h.startDate <= date && (!h.endDate || date <= h.endDate))
-      .sort((a, b) => (a.startDate || '').localeCompare(b.startDate || '') || a.name.localeCompare(b.name));
+  function sortHabits(list) {
+    return [...list].sort((a, b) => {
+      const ao = typeof a.order === 'number' ? a.order : 999999;
+      const bo = typeof b.order === 'number' ? b.order : 999999;
+      if (ao !== bo) return ao - bo;
+      return (a.startDate || '').localeCompare(b.startDate || '') || (a.name || '').localeCompare(b.name || '');
+    });
+  }
+
+  function getVisibleHabits() {
+    return (data.habits || []).filter(h => !h.deleted);
+  }
+
+  function getActiveHabitsForDate(date, type = 'all') {
+    const list = getVisibleHabits().filter(h => {
+      if (!(h.startDate <= date && (!h.endDate || date <= h.endDate))) return false;
+      if (type === 'regular') return !h.isSocial;
+      if (type === 'social') return Boolean(h.isSocial);
+      return true;
+    });
+    return sortHabits(list);
   }
 
   function setSyncPill(state, label) {
@@ -1325,19 +1558,21 @@
     document.getElementById('sync-label').textContent = label;
   }
 
-  async function persistLocal() {
+  async function persistLocal(indicatorId = 'save-indicator') {
     if (!password || !data) return;
     data.updatedAt = new Date().toISOString();
     const enc = await CryptoBox.encryptJSON(data, password);
     await LocalStore.setKV('db_enc', enc);
-    document.getElementById('save-indicator').textContent = 'Zapisano lokalnie';
+    const ind = document.getElementById(indicatorId);
+    if (ind) ind.textContent = 'Zapisano lokalnie';
     scheduleSync();
   }
 
-  function scheduleSave() {
-    document.getElementById('save-indicator').textContent = 'Zapisywanie...';
+  function scheduleSave(indicatorId = 'save-indicator') {
+    const ind = document.getElementById(indicatorId);
+    if (ind) ind.textContent = 'Zapisywanie...';
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => persistLocal(), 350);
+    saveTimer = setTimeout(() => persistLocal(indicatorId), 350);
   }
 
   function scheduleSync() {
@@ -1369,6 +1604,7 @@
 
     try {
       const baseNotesMap = (await LocalStore.getKV('base_notes')) || {};
+      const baseCommentsMap = (await LocalStore.getKV('base_comments')) || {};
       const remoteEnc = await OneDriveSync.downloadFile('/db.enc');
 
       if (remoteEnc) {
@@ -1382,7 +1618,7 @@
           isSyncing = false;
           return;
         }
-        data = LocalStore.mergeDatabases(data, remoteData, baseNotesMap);
+        data = LocalStore.mergeDatabases(data, remoteData, baseNotesMap, baseCommentsMap);
       }
 
       const mergedEnc = await CryptoBox.encryptJSON(data, password);
@@ -1390,10 +1626,15 @@
       await OneDriveSync.uploadFile('/db.enc', mergedEnc);
 
       const newBaseNotes = {};
+      const newBaseComments = {};
       for (const [dt, dayObj] of Object.entries(data.days || {})) {
         newBaseNotes[dt] = dayObj.note || '';
+        if (dayObj.habitComments && Object.keys(dayObj.habitComments).length > 0) {
+          newBaseComments[dt] = { ...dayObj.habitComments };
+        }
       }
       await LocalStore.setKV('base_notes', newBaseNotes);
+      await LocalStore.setKV('base_comments', newBaseComments);
 
       const unsynced = await LocalStore.getUnsyncedPhotos();
       for (const p of unsynced) {
@@ -1487,19 +1728,23 @@
     const noteEl = document.getElementById('day-note');
     if (noteEl.value !== (day.note || '')) noteEl.value = day.note || '';
     document.getElementById('save-indicator').textContent = '';
+    document.getElementById('social-save-indicator').textContent = '';
 
-    // Checklist
-    const habits = getActiveHabitsForDate(currentDate);
+    // 1. Regular Checklist
+    const regularHabits = getActiveHabitsForDate(currentDate, 'regular');
     const listEl = document.getElementById('day-checklist');
     listEl.innerHTML = '';
-    let doneCount = 0;
 
-    if (habits.length === 0) {
+    const updateChecklistBadge = () => {
+      const done = regularHabits.filter(h => Boolean(day.checks && day.checks[h.id])).length;
+      document.getElementById('checklist-progress').textContent = `${done}/${regularHabits.length}`;
+    };
+
+    if (regularHabits.length === 0) {
       listEl.innerHTML = '<div class="muted small">Brak punktów checklisty na ten dzień. Dodaj je w zakładce Słownik.</div>';
     } else {
-      for (const h of habits) {
+      for (const h of regularHabits) {
         const checked = Boolean(day.checks && day.checks[h.id]);
-        if (checked) doneCount++;
         const row = document.createElement('label');
         row.className = `check-item${checked ? ' done' : ''}`;
         row.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} /><span class="item-text"></span>`;
@@ -1507,15 +1752,66 @@
         row.querySelector('input').addEventListener('change', (e) => {
           day.checks[h.id] = e.target.checked;
           day.checksUpdatedAt[h.id] = new Date().toISOString();
-          renderDay();
+          row.classList.toggle('done', e.target.checked);
+          updateChecklistBadge();
           persistLocal();
         });
         listEl.appendChild(row);
       }
     }
-    document.getElementById('checklist-progress').textContent = `${doneCount}/${habits.length}`;
+    updateChecklistBadge();
 
-    // Tasks (overdue carried forward)
+    // 2. Social Actions (separated card, individual comment per item)
+    const socialHabits = getActiveHabitsForDate(currentDate, 'social');
+    const socialCard = document.getElementById('day-social-card');
+    const socialEl = document.getElementById('day-social-list');
+    socialEl.innerHTML = '';
+
+    const updateSocialBadge = () => {
+      const done = socialHabits.filter(h => Boolean(day.checks && day.checks[h.id])).length;
+      document.getElementById('social-progress').textContent = `${done}/${socialHabits.length}`;
+    };
+
+    if (socialHabits.length === 0) {
+      socialCard.classList.add('hidden');
+    } else {
+      socialCard.classList.remove('hidden');
+      for (const h of socialHabits) {
+        const checked = Boolean(day.checks && day.checks[h.id]);
+        const commentVal = (day.habitComments && day.habitComments[h.id]) || '';
+        const box = document.createElement('div');
+        box.className = `social-item${checked ? ' done' : ''}`;
+        box.innerHTML = `
+          <label class="social-item-head">
+            <input type="checkbox" ${checked ? 'checked' : ''} />
+            <span class="item-text"></span>
+          </label>
+          <textarea class="social-comment" rows="2" placeholder="Komentarz..."></textarea>
+        `;
+        box.querySelector('.item-text').textContent = h.name;
+        const ta = box.querySelector('textarea');
+        ta.value = commentVal;
+
+        box.querySelector('input').addEventListener('change', (e) => {
+          day.checks[h.id] = e.target.checked;
+          day.checksUpdatedAt[h.id] = new Date().toISOString();
+          box.classList.toggle('done', e.target.checked);
+          updateSocialBadge();
+          persistLocal('social-save-indicator');
+        });
+
+        ta.addEventListener('input', (e) => {
+          day.habitComments[h.id] = e.target.value;
+          day.habitCommentsUpdatedAt[h.id] = new Date().toISOString();
+          scheduleSave('social-save-indicator');
+        });
+
+        socialEl.appendChild(box);
+      }
+      updateSocialBadge();
+    }
+
+    // 3. One-off Tasks (overdue carried forward)
     const tasksEl = document.getElementById('day-tasks');
     tasksEl.innerHTML = '';
     const visibleTasks = data.tasks.filter(t =>
@@ -1559,7 +1855,7 @@
       }
     }
 
-    // Photos
+    // 4. Photos
     const activePhotos = (day.photos || []).filter(p => !p.deleted);
     document.getElementById('photo-count').textContent = activePhotos.length;
     const grid = document.getElementById('photo-grid');
@@ -1581,6 +1877,66 @@
     }
   }
 
+  // --- POINTER-BASED DRAG & DROP (works smoothly on iOS Safari + Desktop) ---
+  function attachDragHandle(handleEl, itemEl, listContainer, onReorderDone) {
+    handleEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleEl.setPointerCapture(e.pointerId);
+      itemEl.classList.add('dragging');
+
+      const onMove = (ev) => {
+        ev.preventDefault();
+        const y = ev.clientY;
+
+        // Gentle auto-scroll near viewport top/bottom
+        if (y < 90) window.scrollBy(0, -10);
+        else if (y > window.innerHeight - 90) window.scrollBy(0, 10);
+
+        const siblings = Array.from(listContainer.querySelectorAll('.dict-item:not(.dragging)'));
+        let inserted = false;
+        for (const sib of siblings) {
+          const rect = sib.getBoundingClientRect();
+          if (y < rect.top + rect.height / 2) {
+            listContainer.insertBefore(itemEl, sib);
+            inserted = true;
+            break;
+          }
+        }
+        if (!inserted) listContainer.appendChild(itemEl);
+      };
+
+      const onEnd = () => {
+        itemEl.classList.remove('dragging');
+        handleEl.removeEventListener('pointermove', onMove);
+        handleEl.removeEventListener('pointerup', onEnd);
+        handleEl.removeEventListener('pointercancel', onEnd);
+        onReorderDone();
+      };
+
+      handleEl.addEventListener('pointermove', onMove);
+      handleEl.addEventListener('pointerup', onEnd);
+      handleEl.addEventListener('pointercancel', onEnd);
+    });
+  }
+
+  function permanentlyDeleteHabit(h) {
+    if (!confirm(`Usunąć TRWALE "${h.name}" wraz z całą historią odhaczeń i komentarzy? Tej operacji nie da się cofnąć.`)) return;
+    h.deleted = true;
+    h.updatedAt = new Date().toISOString();
+    LocalStore.purgeHabitHistory(data, new Set([h.id]));
+    renderDictionary();
+    persistLocal();
+    toast('Usunięto trwale wraz z historią');
+  }
+
+  function openEditHabitModal(h) {
+    editingHabitId = h.id;
+    document.getElementById('edit-habit-name').value = h.name;
+    document.getElementById('edit-habit-social').checked = Boolean(h.isSocial);
+    document.getElementById('edit-habit-modal').classList.remove('hidden');
+    setTimeout(() => document.getElementById('edit-habit-name').focus(), 40);
+  }
+
   // --- VIEW 2: DICTIONARY ---
   function renderDictionary() {
     if (!data) return;
@@ -1589,8 +1945,28 @@
     activeEl.innerHTML = '';
     closedEl.innerHTML = '';
 
-    const active = data.habits.filter(h => !h.endDate).sort((a, b) => a.startDate.localeCompare(b.startDate));
-    const closed = data.habits.filter(h => Boolean(h.endDate)).sort((a, b) => (b.endDate || '').localeCompare(a.endDate || ''));
+    const visible = getVisibleHabits();
+    const active = sortHabits(visible.filter(h => !h.endDate));
+    const closed = visible.filter(h => Boolean(h.endDate))
+      .sort((a, b) => (b.endDate || '').localeCompare(a.endDate || ''));
+
+    const saveNewOrder = () => {
+      const ids = Array.from(activeEl.querySelectorAll('.dict-item')).map(el => el.dataset.habitId);
+      const now = new Date().toISOString();
+      let changed = false;
+      ids.forEach((id, idx) => {
+        const h = data.habits.find(x => x.id === id);
+        if (h && h.order !== idx) {
+          h.order = idx;
+          h.updatedAt = now;
+          changed = true;
+        }
+      });
+      if (changed) {
+        persistLocal();
+        toast('Zapisano kolejność');
+      }
+    };
 
     if (active.length === 0) {
       activeEl.innerHTML = '<div class="muted small">Brak aktywnych punktów. Dodaj pierwszy powyżej.</div>';
@@ -1598,33 +1974,38 @@
       for (const h of active) {
         const row = document.createElement('div');
         row.className = 'dict-item';
+        row.dataset.habitId = h.id;
         row.innerHTML = `
+          <div class="drag-handle" title="Przeciągnij, aby zmienić kolejność">≡</div>
           <div class="dict-info">
             <div class="dict-name"></div>
             <div class="dict-meta">Od ${h.startDate}</div>
           </div>
           <div class="item-actions">
-            <button class="btn-secondary small rename-btn" type="button">Edytuj</button>
-            <button class="btn-danger small close-btn" type="button">Zakończ</button>
+            <button class="btn-secondary small edit-btn" type="button">Edytuj</button>
+            <button class="btn-ghost small close-btn" type="button">Zakończ</button>
+            <button class="btn-danger small del-btn" type="button" title="Usuń trwale wraz z historią">🗑️</button>
           </div>
         `;
-        row.querySelector('.dict-name').textContent = h.name;
-        row.querySelector('.rename-btn').onclick = () => {
-          const next = prompt('Nowa nazwa (zaktualizuje się też wstecz):', h.name);
-          if (next && next.trim()) {
-            h.name = next.trim();
-            h.updatedAt = new Date().toISOString();
-            renderDictionary();
-            persistLocal();
-          }
-        };
+        const nameEl = row.querySelector('.dict-name');
+        nameEl.textContent = h.name;
+        if (h.isSocial) {
+          const tag = document.createElement('span');
+          tag.className = 'social-tag';
+          tag.textContent = 'Społeczna';
+          nameEl.appendChild(tag);
+        }
+
+        attachDragHandle(row.querySelector('.drag-handle'), row, activeEl, saveNewOrder);
+        row.querySelector('.edit-btn').onclick = () => openEditHabitModal(h);
         row.querySelector('.close-btn').onclick = () => {
-          if (!confirm(`Zamknąć "${h.name}"? Zniknie ze wszystkich kolejnych dni.`)) return;
+          if (!confirm(`Zamknąć "${h.name}"? Zniknie ze wszystkich kolejnych dni, ale historia zostanie zachowana.`)) return;
           h.endDate = getEffectiveToday();
           h.updatedAt = new Date().toISOString();
           renderDictionary();
           persistLocal();
         };
+        row.querySelector('.del-btn').onclick = () => permanentlyDeleteHabit(h);
         activeEl.appendChild(row);
       }
     }
@@ -1640,15 +2021,28 @@
             <div class="dict-name muted"></div>
             <div class="dict-meta">${h.startDate} → ${h.endDate}</div>
           </div>
-          <button class="btn-ghost small reopen-btn" type="button">Wznów</button>
+          <div class="item-actions">
+            <button class="btn-secondary small edit-btn" type="button">Edytuj</button>
+            <button class="btn-ghost small reopen-btn" type="button">Wznów</button>
+            <button class="btn-danger small del-btn" type="button" title="Usuń trwale wraz z historią">🗑️</button>
+          </div>
         `;
-        row.querySelector('.dict-name').textContent = h.name;
+        const nameEl = row.querySelector('.dict-name');
+        nameEl.textContent = h.name;
+        if (h.isSocial) {
+          const tag = document.createElement('span');
+          tag.className = 'social-tag';
+          tag.textContent = 'Społeczna';
+          nameEl.appendChild(tag);
+        }
+        row.querySelector('.edit-btn').onclick = () => openEditHabitModal(h);
         row.querySelector('.reopen-btn').onclick = () => {
           h.endDate = null;
           h.updatedAt = new Date().toISOString();
           renderDictionary();
           persistLocal();
         };
+        row.querySelector('.del-btn').onclick = () => permanentlyDeleteHabit(h);
         closedEl.appendChild(row);
       }
     }
@@ -1657,7 +2051,11 @@
   // --- VIEW 3: SUMMARY ---
   function renderSummary() {
     if (!data) return;
-    let entriesCount = 0, photosCount = 0, totalPossible = 0, totalDone = 0, streak = 0, maxStreak = 0;
+    let entriesCount = 0, photosCount = 0;
+    let totalRegPossible = 0, totalRegDone = 0;
+    let totalSocialDone = 0;
+    let streak = 0, maxStreak = 0;
+
     const today = getEffectiveToday();
     let d = '2027-01-01';
     while (d <= '2027-12-31') {
@@ -1666,10 +2064,14 @@
       const activePhotos = day ? (day.photos || []).filter(p => !p.deleted).length : 0;
       if (hasNote) entriesCount++;
       photosCount += activePhotos;
+
+      const socialHabits = getActiveHabitsForDate(d, 'social');
+      totalSocialDone += socialHabits.filter(h => day && day.checks && day.checks[h.id]).length;
+
       if (d <= today) {
-        const habits = getActiveHabitsForDate(d);
-        totalPossible += habits.length;
-        totalDone += habits.filter(h => day && day.checks && day.checks[h.id]).length;
+        const regHabits = getActiveHabitsForDate(d, 'regular');
+        totalRegPossible += regHabits.length;
+        totalRegDone += regHabits.filter(h => day && day.checks && day.checks[h.id]).length;
         if (hasNote || activePhotos > 0) {
           streak++;
           if (streak > maxStreak) maxStreak = streak;
@@ -1684,7 +2086,8 @@
     document.getElementById('kpi-entries').textContent = entriesCount;
     document.getElementById('kpi-photos').textContent = photosCount;
     document.getElementById('kpi-checklist-avg').textContent =
-      totalPossible > 0 ? `${Math.round((totalDone / totalPossible) * 100)}%` : '0%';
+      totalRegPossible > 0 ? `${Math.round((totalRegDone / totalRegPossible) * 100)}%` : '0%';
+    document.getElementById('kpi-social-count').textContent = totalSocialDone;
     document.getElementById('kpi-streak').textContent = maxStreak;
 
     renderCalendarMonth();
@@ -1714,34 +2117,48 @@
       empty.className = 'cal-cell empty';
       grid.appendChild(empty);
     }
+
     for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
       const iso = `2027-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
       const day = data.days[iso];
-      const habits = getActiveHabitsForDate(iso);
-      const done = habits.filter(h => day && day.checks && day.checks[h.id]).length;
-      const ratio = habits.length > 0 ? done / habits.length : 0;
+
+      // Regular checklist heatmap (green)
+      const regHabits = getActiveHabitsForDate(iso, 'regular');
+      const regDone = regHabits.filter(h => day && day.checks && day.checks[h.id]).length;
+      const ratio = regHabits.length > 0 ? regDone / regHabits.length : 0;
       let lvl = '';
-      if (ratio >= 1 && habits.length > 0) lvl = 'l3';
+      if (ratio >= 1 && regHabits.length > 0) lvl = 'l3';
       else if (ratio >= 0.5) lvl = 'l2';
       else if (ratio > 0) lvl = 'l1';
+
+      // Social actions separate indicator (amber badge with count)
+      const socialHabits = getActiveHabitsForDate(iso, 'social');
+      const socialDone = socialHabits.filter(h => day && day.checks && day.checks[h.id]).length;
+
       const hasEntry = Boolean(day && ((day.note && day.note.trim()) || (day.photos || []).some(p => !p.deleted)));
+
       const cell = document.createElement('div');
       cell.className = `cal-cell ${lvl}${iso === currentDate ? ' selected' : ''}`;
-      cell.innerHTML = `<span>${dayNum}</span>${hasEntry ? '<i class="entry-dot"></i>' : ''}`;
+      cell.innerHTML = `
+        <span>${dayNum}</span>
+        ${socialDone > 0 ? `<i class="social-cal-badge">${socialDone}</i>` : ''}
+        ${hasEntry ? '<i class="entry-dot"></i>' : ''}
+      `;
       cell.onclick = () => { currentDate = iso; switchView('day'); };
       grid.appendChild(cell);
     }
   }
 
-  function renderHabitStats() {
-    const container = document.getElementById('habit-stats-list');
+  function renderStatsInto(container, habitsList, isSocial) {
     container.innerHTML = '';
-    if (data.habits.length === 0) {
-      container.innerHTML = '<div class="muted small">Dodaj nawyki w Słowniku, aby widzieć statystyki.</div>';
+    if (habitsList.length === 0) {
+      container.innerHTML = isSocial
+        ? '<div class="muted small">Oznacz wybrane punkty w Słowniku jako „Akcja społeczna”, aby śledzić je osobno i eksportować do Excela.</div>'
+        : '<div class="muted small">Dodaj nawyki w Słowniku, aby widzieć statystyki.</div>';
       return;
     }
     const today = getEffectiveToday();
-    for (const h of data.habits) {
+    for (const h of habitsList) {
       const end = h.endDate && h.endDate < today ? h.endDate : today;
       let total = 0, done = 0;
       if (h.startDate <= end) {
@@ -1758,11 +2175,81 @@
       row.className = 'stat-row';
       row.innerHTML = `
         <div class="stat-top"><span></span><span class="muted">${done}/${total} (${pct}%)</span></div>
-        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <div class="progress-track"><div class="progress-fill${isSocial ? ' social-fill' : ''}" style="width:${pct}%"></div></div>
       `;
       row.querySelector('.stat-top span').textContent = h.name + (h.endDate ? ' (zamknięty)' : '');
       container.appendChild(row);
     }
+  }
+
+  function renderHabitStats() {
+    const visible = sortHabits(getVisibleHabits());
+    renderStatsInto(document.getElementById('habit-stats-list'), visible.filter(h => !h.isSocial), false);
+    renderStatsInto(document.getElementById('social-stats-list'), visible.filter(h => Boolean(h.isSocial)), true);
+  }
+
+  // --- CSV EXPORT FOR SOCIAL ACTIONS (Excel PL UTF-8 BOM + semicolon) ---
+  function csvEscape(val) {
+    const s = String(val == null ? '' : val).replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    if (/[;"\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+
+  function exportSocialActionsCSV() {
+    const socialHabits = sortHabits(getVisibleHabits().filter(h => Boolean(h.isSocial)));
+    if (socialHabits.length === 0) {
+      toast('Brak punktów oznaczonych jako „Akcja społeczna” w Słowniku.');
+      return;
+    }
+
+    const headers = ['Data'];
+    for (const h of socialHabits) {
+      headers.push(h.name);
+      headers.push(`${h.name} - Komentarz`);
+    }
+    headers.push('Suma wykonanych');
+
+    // Collect all dates from earliest social habit startDate to max(today, latest date with social data)
+    const today = getEffectiveToday();
+    let minDate = socialHabits.reduce((min, h) => (h.startDate < min ? h.startDate : min), '2027-12-31');
+    let maxDate = today;
+    for (const [dt, day] of Object.entries(data.days || {})) {
+      const hasSocial = socialHabits.some(h =>
+        (day.checks && day.checks[h.id]) ||
+        (day.habitComments && day.habitComments[h.id] && day.habitComments[h.id].trim())
+      );
+      if (hasSocial && dt > maxDate) maxDate = dt;
+      if (hasSocial && dt < minDate) minDate = dt;
+    }
+
+    const rows = [headers.map(csvEscape).join(';')];
+    let d = minDate;
+    while (d <= maxDate) {
+      const day = data.days[d] || {};
+      const row = [d];
+      let sum = 0;
+      for (const h of socialHabits) {
+        const done = Boolean(day.checks && day.checks[h.id]) ? 1 : 0;
+        const comment = (day.habitComments && day.habitComments[h.id]) || '';
+        sum += done;
+        row.push(done);
+        row.push(comment);
+      }
+      row.push(sum);
+      rows.push(row.map(csvEscape).join(';'));
+      if (d === '2027-12-31') break;
+      d = shiftDate(d, 1);
+    }
+
+    const csvContent = '\uFEFF' + rows.join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `akcje-spoleczne-2027-${toISODate(new Date())}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Wyeksportowano plik CSV do Excela');
   }
 
   function runSearch(query) {
@@ -1770,9 +2257,19 @@
     const q = query.trim().toLowerCase();
     resEl.innerHTML = '';
     if (!data || q.length < 2) return;
+
+    const habitNames = new Map(getVisibleHabits().map(h => [h.id, h.name]));
     const hits = [];
+
     for (const [date, day] of Object.entries(data.days || {})) {
-      if (day.note && day.note.toLowerCase().includes(q)) hits.push({ date, text: day.note });
+      if (day.note && day.note.toLowerCase().includes(q)) {
+        hits.push({ date, text: day.note });
+      }
+      for (const [hid, comment] of Object.entries(day.habitComments || {})) {
+        if (habitNames.has(hid) && comment && comment.toLowerCase().includes(q)) {
+          hits.push({ date, text: `${habitNames.get(hid)}: ${comment}` });
+        }
+      }
     }
     for (const t of data.tasks || []) {
       if (!t.deleted && t.title.toLowerCase().includes(q)) {
@@ -1780,6 +2277,7 @@
       }
     }
     hits.sort((a, b) => b.date.localeCompare(a.date));
+
     if (hits.length === 0) {
       resEl.innerHTML = '<div class="muted small">Brak wyników.</div>';
       return;
@@ -1844,7 +2342,6 @@
     } else {
       errBox.classList.add('hidden');
     }
-
     document.getElementById('settings-modal').classList.remove('hidden');
   }
 
@@ -1952,7 +2449,7 @@
       const day = ensureDay(currentDate);
       day.note = e.target.value;
       day.noteUpdatedAt = new Date().toISOString();
-      scheduleSave();
+      scheduleSave('save-indicator');
     });
 
     document.getElementById('photo-input').addEventListener('change', async (e) => {
@@ -2018,21 +2515,59 @@
       e.preventDefault();
       if (!data) return;
       const inp = document.getElementById('new-habit-input');
+      const soc = document.getElementById('new-habit-social');
       const name = inp.value.trim();
       if (!name) return;
+
+      const active = getVisibleHabits().filter(h => !h.endDate);
+      const maxOrder = active.reduce((m, h) => (typeof h.order === 'number' && h.order > m ? h.order : m), active.length - 1);
+
       data.habits.push({
-        id: uid(), name, startDate: getEffectiveToday(), endDate: null,
+        id: uid(),
+        name,
+        startDate: getEffectiveToday(),
+        endDate: null,
+        order: maxOrder + 1,
+        isSocial: Boolean(soc.checked),
+        deleted: false,
         updatedAt: new Date().toISOString()
       });
       inp.value = '';
+      soc.checked = false;
       renderDictionary();
       persistLocal();
       toast('Dodano od ' + getEffectiveToday());
     });
 
+    // Edit habit modal
+    const closeEditHabit = () => {
+      editingHabitId = null;
+      document.getElementById('edit-habit-modal').classList.add('hidden');
+    };
+    document.getElementById('close-edit-habit').onclick = closeEditHabit;
+    document.getElementById('cancel-edit-habit').onclick = closeEditHabit;
+    document.getElementById('edit-habit-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!data || !editingHabitId) return;
+      const h = data.habits.find(x => x.id === editingHabitId);
+      const nextName = document.getElementById('edit-habit-name').value.trim();
+      const nextSocial = document.getElementById('edit-habit-social').checked;
+      if (!h || !nextName) return;
+      h.name = nextName;
+      h.isSocial = Boolean(nextSocial);
+      h.updatedAt = new Date().toISOString();
+      closeEditHabit();
+      renderDictionary();
+      persistLocal();
+      toast('Zaktualizowano punkt');
+    });
+
+    // Summary controls
     document.getElementById('cal-month-select').addEventListener('change', renderCalendarMonth);
     document.getElementById('search-input').addEventListener('input', (e) => runSearch(e.target.value));
+    document.getElementById('export-social-csv-btn').onclick = exportSocialActionsCSV;
 
+    // Settings
     document.getElementById('sync-pill').onclick = () => syncWithOneDrive(true);
     document.getElementById('settings-btn').onclick = openSettings;
     document.getElementById('close-settings').onclick = () => {
@@ -2115,7 +2650,7 @@
       if (!file || !data || !password) return;
       try {
         const imported = await CryptoBox.decryptJSON(await file.arrayBuffer(), password);
-        data = LocalStore.mergeDatabases(data, imported, {});
+        data = LocalStore.mergeDatabases(data, imported, {}, {});
         await persistLocal();
         renderCurrentView();
         toast('Zaimportowano i scalono kopię');
@@ -2132,7 +2667,6 @@
   async function boot() {
     bindEvents();
 
-    // 1. Handle OneDrive OAuth redirect callback FIRST (non-blocking if none)
     let authResult = { handled: false };
     try {
       authResult = await OneDriveSync.handleCallbackIfPresent();
@@ -2140,7 +2674,6 @@
       OneDriveSync.setLastError(String(e));
     }
 
-    // 2. Unlock local DB
     try {
       const savedPw = localStorage.getItem('dz27_pw');
       const localEnc = await LocalStore.getKV('db_enc');
@@ -2159,7 +2692,6 @@
       showLockScreen(true);
     }
 
-    // 3. Report OAuth result clearly
     if (authResult.handled) {
       if (authResult.error) {
         setSyncPill('error', 'Błąd login');
